@@ -1,27 +1,19 @@
 ---
-import { getCollection, getEntryBySlug, render } from "astro:content";
+import { getCollection, render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Remark42Comments from "../../../components/Remark42Comments.astro";
 
 
 export async function getStaticPaths() {
-  const projects = (await getCollection("portfolio")).filter((project) => !project.data.hidden && (project.data.lang === "es" || !project.data.lang));
+  const projects = (await getCollection("portfolio")).filter((project) => !project.data.hidden && project.data.lang === "es");
   return projects.map((project) => ({
     params: { slug: project.slug },
-    props: { slug: project.slug }
+    props: { project }
   }));
 }
 
-const { slug } = Astro.props;
-// Buscar primero el entry en español, si no existe, usar el primero que coincida
-// Buscar primero el entry en español, si no existe, usar el primero que coincida
-const project = (await getCollection("portfolio")).find(
-  (p) => p.slug === slug && (p.data.lang === "es" || !p.data.lang)
-    && (p.id.endsWith(`/${slug}.es.md`) || p.id.endsWith(`/${slug}.md`))
-);
-if (!project) {
-  return Astro.redirect('/404', 302);
-}
+const { project } = Astro.props;
+const slug = project.slug;
 const { Content } = await render(project);
 const remark42Host = import.meta.env.PUBLIC_REMARK42_HOST ?? "https://remark42-production-7145.up.railway.app";
 const remark42SiteId = import.meta.env.PUBLIC_REMARK42_SITE_ID ?? "juan-ramirez.es";
@@ -54,7 +46,7 @@ const sectionHref = isLiterary ? "/es/literary-portfolio/" : "/es/coding/";
       <ol class="flex flex-wrap items-center gap-2 list-none">
         <li><a href="/es/">Portada</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/es/portfolio/">Intereses</a></li>
+        <li><a href="/es/interests/">Intereses</a></li>
         <li aria-hidden="true">/</li>
         {slug.includes("/") && (
           <>
@@ -123,7 +115,7 @@ const sectionHref = isLiterary ? "/es/literary-portfolio/" : "/es/coding/";
     )}
 
     <p class="text-sm">
-      <a href="/es/portfolio/">Volver a intereses</a>
+      <a href="/es/interests/">Volver a intereses</a>
     </p>
   </article>
 </BaseLayout>
