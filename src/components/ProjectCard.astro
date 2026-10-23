@@ -26,6 +26,7 @@ const statusColorClass = {
   "published": "text-green-600"
 }[project.data.status];
 
+const detailsHref = `${project.data.lang === "es" ? "/es" : ""}/portfolio/${project.slug}/`;
 const detailsLabel = isSpanish ? "Leer más" : "Read details";
 const visitLabel = isLiterary ? "Visitar proyecto" : (isSpanish ? "Visitar proyecto en GitHub" : "Visit project on GitHub");
 ---
@@ -46,7 +47,7 @@ const visitLabel = isLiterary ? "Visitar proyecto" : (isSpanish ? "Visitar proye
         />
       )}
       <h3 class="font-serif text-2xl leading-tight">
-        <a href={`/portfolio/${project.slug}/`}>{project.data.name}</a>
+        <a href={detailsHref}>{project.data.name}</a>
       </h3>
     </div>
     {project.data.tags && project.data.tags.length > 0 && (
@@ -72,7 +73,7 @@ const visitLabel = isLiterary ? "Visitar proyecto" : (isSpanish ? "Visitar proye
     </ul>
   )}
   <p class="pt-1 text-sm">
-    <a href={`/portfolio/${project.slug}/`}>{detailsLabel}</a>
+    <a href={detailsHref}>{detailsLabel}</a>
   </p>
   {project.data.url && (
     <p class="text-sm">
