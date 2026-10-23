@@ -2,11 +2,12 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
+import { compareProjects } from "../../lib/portfolio";
 import { Fragment } from "astro/jsx-runtime";
 
 const projects = (await getCollection("portfolio"))
   .filter((p) => !p.data.hidden && p.data.category === "technical" && (p.data.lang === "es" || !p.data.lang))
-  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+  .sort(compareProjects);
 ---
 
 <BaseLayout
