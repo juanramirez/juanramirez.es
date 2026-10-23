@@ -2,12 +2,13 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Remark42Comments from "../../../components/Remark42Comments.astro";
+import { projectSlug } from "../../../lib/portfolio";
 
 
 export async function getStaticPaths() {
   const projects = (await getCollection("portfolio")).filter((project) => !project.data.hidden && project.data.lang === "es");
   return projects.map((project) => ({
-    params: { slug: project.slug },
+    params: { slug: projectSlug(project) },
     props: { project }
   }));
 }

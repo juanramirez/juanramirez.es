@@ -2,14 +2,20 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Remark42Comments from "../../components/Remark42Comments.astro";
+import { projectSlug } from "../../lib/portfolio";
 
 export async function getStaticPaths() {
   const projects = (await getCollection("portfolio")).filter((project) => !project.data.hidden);
+  const englishSlugs = new Set(projects.filter((p) => p.data.lang === "en").map(projectSlug));
 
-  return projects.map((project) => ({
-    params: { slug: project.slug },
-    props: { project }
-  }));
+  // Spanish entries that have an English version live only under /es/
+  // (their old /portfolio/...es/ URLs are redirected in vercel.json).
+  return projects
+    .filter((project) => project.data.lang === "en" || !englishSlugs.has(projectSlug(project)))
+    .map((project) => ({
+      params: { slug: projectSlug(project) },
+      props: { project }
+    }));
 
 }
 
@@ -17,7 +23,7 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const remark42Host = import.meta.env.PUBLIC_REMARK42_HOST ?? "https://remark42-production-7145.up.railway.app";
 const remark42SiteId = import.meta.env.PUBLIC_REMARK42_SITE_ID ?? "juan-ramirez.es";
-const pageUrl = new URL(`/portfolio/${project.slug}/`, Astro.site).href;
+const pageUrl = new URL(`/portfolio/${projectSlug(project)}/`, Astro.site).href;
 const showComments = project.data.comments;
 const isLiterary = project.data.category === "literary";
 const statusLabel =
