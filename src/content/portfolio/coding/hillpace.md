@@ -3,7 +3,7 @@ name: "HillPace"
 description: "An open-source Ruby tool for planning pacing strategy in hilly races from GPX/TCX route data."
 status: "published"
 category: "technical"
-image: "/images/projects/hillpace/logo.png"
+image: "/images/projects/hillpace/logo.svg"
 stack:
   - Ruby
   - RubyGems

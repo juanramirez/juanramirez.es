@@ -4,7 +4,7 @@ description: "Herramienta Ruby de código abierto para planificar la estrategia 
 status: "published"
 category: "technical"
 lang: "es"
-image: "/images/projects/hillpace/logo.png"
+image: "/images/projects/hillpace/logo.svg"
 stack:
   - Ruby
   - RubyGems
