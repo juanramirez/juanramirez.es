@@ -3,6 +3,7 @@ name: "video-as-code"
 description: "Describe la edición de un vídeo en YAML y genera a partir de ella proyectos de Kdenlive/MLT, para versionar vídeos con Git como si fueran código."
 status: "in-development"
 category: "technical"
+image: "/images/projects/video-as-code/logo.svg"
 lang: "es"
 stack:
   - Python
