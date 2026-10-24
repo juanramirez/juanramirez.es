@@ -19,4 +19,4 @@ Desde la línea de comandos se puede generar el proyecto, validarlo, renderizarl
 
 Además, está pensado para funcionar en equipos modestos: puede renderizar por segmentos sin pasarse de un límite de memoria y generar previsualizaciones a partir de copias ligeras de solo las partes de cada clip que usa la línea de tiempo.
 
-La documentación, con una galería en la que se ve cada efecto y transición, está en [video-as-code.juan-ramirez.es](https://video-as-code.juan-ramirez.es/).
+<div class="note"><a href="https://video-as-code.juan-ramirez.es/">Lee la documentación</a>, con una galería en la que se ve cada efecto y transición.</div>

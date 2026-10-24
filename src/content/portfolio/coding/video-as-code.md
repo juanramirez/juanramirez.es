@@ -18,4 +18,4 @@ From the command line you can build the project, validate it, render it straight
 
 It is also designed to run on modest machines: it can render in segments within a memory budget and preview from light proxies of only the parts of each clip the timeline uses.
 
-The documentation, including a gallery where every effect and transition plays, is at [video-as-code.juan-ramirez.es](https://video-as-code.juan-ramirez.es/).
+<div class="note"><a href="https://video-as-code.juan-ramirez.es/">Read the documentation</a>, including a gallery where every effect and transition plays.</div>

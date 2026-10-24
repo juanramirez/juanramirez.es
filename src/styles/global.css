@@ -39,11 +39,11 @@ a:hover {
   @apply font-serif;
 }
 
-.prose-body .recovered-note {
+.prose-body :is(.recovered-note, .note) {
   @apply rounded-md border border-ink/20 bg-ink/5 px-4 py-3 text-base leading-relaxed text-ink;
 }
 
-.prose-body .recovered-note strong {
+.prose-body :is(.recovered-note, .note) strong {
   @apply font-semibold;
 }
 
