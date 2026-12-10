@@ -38,15 +38,19 @@ const esPath = switchLocalePath(currentPath, "es");
 </nav>
 
 <script>
-  document.querySelectorAll("[data-locale-choice]").forEach((link) => {
-    link.addEventListener("click", () => {
-      if (!(link instanceof HTMLElement)) return;
-      const locale = link.dataset.localeChoice;
-      if (locale === "en" || locale === "es") {
-        window.localStorage.setItem("preferred-locale", locale);
-      }
+  const init = () => {
+    document.querySelectorAll("[data-locale-choice]").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (!(link instanceof HTMLElement)) return;
+        const locale = link.dataset.localeChoice;
+        if (locale === "en" || locale === "es") {
+          window.localStorage.setItem("preferred-locale", locale);
+        }
+      });
     });
-  });
+  };
+
+  document.addEventListener("astro:page-load", init);
 </script>
 
 <style>

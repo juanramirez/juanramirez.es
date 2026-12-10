@@ -12,3 +12,7 @@ for (const [page, label] of [["blog", "Read more"], ["es/blog", "Leer más"], ["
     assert.ok(!html.includes("md:grid-cols-9"));
   });
 }
+
+test("navegación sin recarga activada", () => {
+  assert.ok(read("blog").includes("astro-view-transitions-enabled"));
+});
