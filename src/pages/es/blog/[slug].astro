@@ -67,12 +67,19 @@ const showComments = post.data.comments;
         alt=""
         class="mb-8 w-full rounded-lg object-cover"
         loading="eager"
+        transition:name={`post-image-${getLocalizedContentSlug(post.slug, "es")}`}
       />
     )}
 
     <div class="prose-body">
       <Content />
     </div>
+
+    <p class="mt-10">
+      <a href="/es/blog/" class="font-medium text-accent">
+        <span aria-hidden="true">←</span> Volver al blog
+      </a>
+    </p>
 
     {showComments && (
       <Remark42Comments
