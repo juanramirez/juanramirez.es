@@ -120,3 +120,12 @@ h4,
   font-family: theme("fontFamily.sans");
   text-transform: none;
 }
+
+/* Slower page transition. Skipped with "reduce motion", where there is no animation. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.7s !important;
+  }
+}
