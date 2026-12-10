@@ -96,3 +96,26 @@ h1 {
   color: #a3a3a3;
   margin-top: 0.25rem;
 }
+
+/* Typewriter titles. !important beats the font and weight utilities on each heading. */
+h1,
+h2,
+h3,
+h4,
+.title-font {
+  font-family: "Special Elite", "Courier New", monospace !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+}
+
+/* The hero has its own weights; Special Elite has no bold, so avoid a faked one. */
+.hero-title *,
+.hero-title #hero-alive {
+  font-weight: 400 !important;
+}
+
+/* The ABI footnote sits inside the h1 but is not a title. */
+.hero-title #abi-note {
+  font-family: theme("fontFamily.sans");
+  text-transform: none;
+}
