@@ -1,22 +1,8 @@
 ---
-import { getCollection } from "astro:content";
-import { marked } from "marked";
+import { getCollection, type CollectionEntry } from "astro:content";
+import PostList from "../../../../components/PostList.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
-import { getLocalizedContentSlug, toTagSlug } from "../../../../lib/i18n";
-
-interface PostEntry {
-  slug: string;
-  data: {
-    title: string;
-    date: Date;
-    author: string;
-    excerpt: string;
-    tags: string[];
-    image?: string;
-    featured_image?: string;
-    "featured-image"?: string;
-  };
-}
+import { toTagSlug } from "../../../../lib/i18n";
 
 export async function getStaticPaths() {
   const locale = "es";
@@ -24,7 +10,7 @@ export async function getStaticPaths() {
     .filter((post) => post.data.lang === locale)
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-  const tagBuckets = new Map<string, { label: string; posts: PostEntry[] }>();
+  const tagBuckets = new Map<string, { label: string; posts: CollectionEntry<"blog">[] }>();
 
   for (const post of allPosts) {
     for (const tag of post.data.tags) {
@@ -36,7 +22,7 @@ export async function getStaticPaths() {
         tagBuckets.set(slug, { label: tag, posts: [] });
       }
 
-      tagBuckets.get(slug)!.posts.push(post as PostEntry);
+      tagBuckets.get(slug)!.posts.push(post);
     }
   }
 
@@ -50,7 +36,6 @@ export async function getStaticPaths() {
 }
 
 const { tagLabel, posts } = Astro.props;
-const locale = "es";
 ---
 
 <BaseLayout
@@ -78,62 +63,7 @@ const locale = "es";
           No hay artículos para esta etiqueta.
         </p>
       ) : (
-        <ul class="space-y-8">
-          {posts.map((post) => {
-            const postImage =
-              post.data.featured_image ?? post.data["featured-image"] ?? post.data.image;
-            const slug = getLocalizedContentSlug(post.slug, locale);
-
-            return (
-              <li class="space-y-3 border-b border-ink/10 pb-6">
-                <p class="text-sm text-muted">
-                  <time datetime={post.data.date.toISOString()}>
-                    {post.data.date.toLocaleDateString("es-ES", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric"
-                    })}
-                  </time>
-                  {" "}· por {post.data.author}
-                </p>
-                <h2 class="font-serif text-2xl font-semibold leading-tight">
-                  <a href={`/es/blog/${slug}/`} set:html={post.data.title}></a>
-                </h2>
-
-                {postImage ? (
-                  <div class="grid gap-4 md:grid-cols-9 md:items-start">
-                    <div class="md:col-span-4">
-                      <img
-                        src={postImage}
-                        alt={`Imagen destacada de ${post.data.title}`}
-                        class="h-full w-full rounded-md border border-ink/15 object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                    <p class="text-muted md:col-span-5" set:html={marked.parseInline(post.data.excerpt)} />
-                  </div>
-                ) : (
-                  <p class="text-muted" set:html={marked.parseInline(post.data.excerpt)} />
-                )}
-
-                {post.data.tags.length > 0 && (
-                  <ul class="flex flex-wrap gap-2 pt-1 text-sm text-muted">
-                    {post.data.tags.map((tag) => (
-                      <li>
-                        <a
-                          href={`/es/blog/tag/${toTagSlug(tag)}/`}
-                          class="inline-block rounded-full border border-ink/20 px-3 py-1 no-underline decoration-transparent"
-                        >
-                          {tag}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <PostList posts={posts} locale="es" />
       )
     }
   </section>
