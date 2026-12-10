@@ -72,12 +72,19 @@ const postReadingTime = readingTime(post.body ?? "");
         alt=""
         class="mb-8 w-full rounded-lg object-cover"
         loading="eager"
+        transition:name={`post-image-${getLocalizedContentSlug(post.slug, "en")}`}
       />
     )}
 
     <div class="prose-body">
       <Content />
     </div>
+
+    <p class="mt-10">
+      <a href="/blog/" class="font-medium text-accent">
+        <span aria-hidden="true">←</span> Back to blog
+      </a>
+    </p>
 
     {showComments && (
       <Remark42Comments

@@ -16,3 +16,10 @@ for (const [page, label] of [["blog", "Read more"], ["es/blog", "Leer más"], ["
 test("navegación sin recarga activada", () => {
   assert.ok(read("blog").includes("astro-view-transitions-enabled"));
 });
+
+for (const [list, label] of [["blog", "Back to blog"], ["es/blog", "Volver al blog"]]) {
+  test(`${list}: la primera entrada enlaza «${label}»`, () => {
+    const [, href] = read(list).match(new RegExp(`href="/(${list}/\\d{4}-[^"]+)/"`));
+    assert.ok(read(href).includes(label));
+  });
+}

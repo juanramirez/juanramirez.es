@@ -23,7 +23,8 @@ const blogPath = locale === "es" ? "/es/blog" : "/blog";
   {posts.map((post) => {
     const postImage =
       post.data.featured_image ?? post.data["featured-image"] ?? post.data.image;
-    const href = `${blogPath}/${getLocalizedContentSlug(post.slug, locale)}/`;
+    const slug = getLocalizedContentSlug(post.slug, locale);
+    const href = `${blogPath}/${slug}/`;
 
     return (
       <li class="space-y-3 border-b border-ink/10 pb-8">
@@ -48,6 +49,7 @@ const blogPath = locale === "es" ? "/es/blog" : "/blog";
               alt={`${text.imageAlt} ${post.data.title}`}
               class="w-full rounded-md border border-ink/15 object-cover"
               loading="lazy"
+              transition:name={`post-image-${slug}`}
             />
           </a>
         )}
