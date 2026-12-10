@@ -15,6 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const slug = getLocalizedContentSlug(post.slug, "es");
 const { Content } = await render(post);
 const remark42Host = import.meta.env.PUBLIC_REMARK42_HOST ?? "https://remark42-production-7145.up.railway.app";
 const remark42SiteId = import.meta.env.PUBLIC_REMARK42_SITE_ID ?? "juan-ramirez.es";
@@ -34,7 +35,7 @@ const showComments = post.data.comments;
     </nav>
 
     <header class="mb-8 space-y-3 border-b border-ink/15 pb-6">
-      <p class="text-sm text-muted">
+      <p class="w-fit text-sm text-muted" transition:name={`post-meta-${slug}`}>
         <time datetime={post.data.date.toISOString()}>
           {post.data.date.toLocaleDateString("es-ES", {
             year: "numeric",
@@ -44,9 +45,9 @@ const showComments = post.data.comments;
         </time>
         {" "}· por {post.data.author}
       </p>
-      <h1 class="font-serif text-4xl leading-tight md:text-5xl" set:html={post.data.title}></h1>
+      <h1 class="font-serif text-4xl leading-tight md:text-5xl" set:html={post.data.title} transition:name={`post-title-${slug}`}></h1>
       {post.data.tags.length > 0 && (
-        <ul class="flex flex-wrap gap-2 pt-1 text-sm text-muted">
+        <ul class="flex w-fit flex-wrap gap-2 pt-1 text-sm text-muted" transition:name={`post-tags-${slug}`}>
           {post.data.tags.map((tag) => (
             <li>
               <a
@@ -67,7 +68,7 @@ const showComments = post.data.comments;
         alt=""
         class="mb-8 w-full rounded-lg object-cover"
         loading="eager"
-        transition:name={`post-image-${getLocalizedContentSlug(post.slug, "es")}`}
+        transition:name={`post-image-${slug}`}
       />
     )}
 
