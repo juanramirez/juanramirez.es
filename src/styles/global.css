@@ -32,13 +32,9 @@ a:hover {
 }
 
 .prose-body {
-  @apply prose prose-lg prose-neutral max-w-none font-body;
+  @apply prose prose-lg prose-neutral max-w-none;
 }
 
-/* Reading text. Navigation, buttons and other UI keep the sans font. */
-main :is(p, li):not(nav *) {
-  @apply font-body;
-}
 
 .prose-body :where(h1, h2, h3, h4) {
   @apply font-serif;

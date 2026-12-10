@@ -12,9 +12,9 @@ export default {
         muted: "#5B5F65"
       },
       fontFamily: {
-        serif: ["Source Serif 4", "Georgia", "serif"],
-        body: ["Literata", "Georgia", "serif"],
-        sans: ["IBM Plex Sans", "Helvetica", "Arial", "sans-serif"]
+        // Titles use Special Elite (see global.css); everything else is Literata.
+        serif: ["Literata", "Georgia", "serif"],
+        sans: ["Literata", "Georgia", "serif"]
       }
     }
   },
