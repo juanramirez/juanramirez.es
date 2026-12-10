@@ -1,16 +1,18 @@
 function initLoadMore() {
   const list = document.getElementById('blog-list');
-  if (!list) return;
+  if (!list || list.dataset.loadMore) return;
+  list.dataset.loadMore = 'on';
   const items = Array.from(list.children);
   const INITIAL = 5;
-  let revealed = INITIAL;
+  const storageKey = 'blog-revealed:' + location.pathname;
+  let revealed = Math.max(INITIAL, Number(sessionStorage.getItem(storageKey)) || 0);
   let revealing = false;
 
   items.forEach((item, i) => {
-    if (i >= INITIAL) item.style.display = 'none';
+    if (i >= revealed) item.style.display = 'none';
   });
 
-  if (items.length > INITIAL) {
+  if (items.length > revealed) {
     const css = document.createElement('style');
     css.textContent =
       '.blog-item-enter{opacity:0;transform:translateY(10px)}' +
@@ -36,6 +38,7 @@ function initLoadMore() {
       }
       revealing = true;
       const item = items[revealed++];
+      sessionStorage.setItem(storageKey, String(revealed));
       item.classList.add('blog-item-enter');
       item.style.display = '';
       item.getBoundingClientRect(); // force reflow so initial state is registered
@@ -54,11 +57,15 @@ function initLoadMore() {
     }, { rootMargin: '0px 0px 200px 0px' });
 
     observer.observe(sentinel);
+
+    document.addEventListener('astro:before-swap', () => {
+      observer.disconnect();
+      css.remove();
+    }, { once: true });
   }
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initLoadMore, { once: true });
-} else {
-  initLoadMore();
-}
+// after-swap runs before the scroll position is restored on "back";
+// page-load covers the first visit, when this script is loaded after the swap.
+document.addEventListener('astro:after-swap', initLoadMore);
+document.addEventListener('astro:page-load', initLoadMore);
