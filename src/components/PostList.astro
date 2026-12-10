@@ -28,7 +28,7 @@ const blogPath = locale === "es" ? "/es/blog" : "/blog";
 
     return (
       <li class="space-y-3 border-b border-ink/10 pb-8">
-        <p class="text-sm text-muted">
+        <p class="w-fit text-sm text-muted" transition:name={`post-meta-${slug}`}>
           <time datetime={post.data.date.toISOString()}>
             {post.data.date.toLocaleDateString(text.dateLocale, {
               year: "numeric",
@@ -39,7 +39,7 @@ const blogPath = locale === "es" ? "/es/blog" : "/blog";
           {" "}· {text.by} {post.data.author}
           {showReadingTime && ` · ${readingTime(post.body ?? "")}`}
         </p>
-        <h2 class="font-serif text-2xl font-semibold leading-tight">
+        <h2 class="font-serif text-2xl font-semibold leading-tight" transition:name={`post-title-${slug}`}>
           <a href={href} set:html={post.data.title}></a>
         </h2>
         {postImage && (
@@ -60,7 +60,7 @@ const blogPath = locale === "es" ? "/es/blog" : "/blog";
           </a>
         </p>
         {post.data.tags.length > 0 && (
-          <ul class="flex flex-wrap gap-2 pt-1 text-sm text-muted">
+          <ul class="flex w-fit flex-wrap gap-2 pt-1 text-sm text-muted" transition:name={`post-tags-${slug}`}>
             {post.data.tags.map((tag) => (
               <li>
                 <a

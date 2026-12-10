@@ -23,3 +23,14 @@ for (const [list, label] of [["blog", "Back to blog"], ["es/blog", "Volver al bl
     assert.ok(read(href).includes(label));
   });
 }
+
+for (const list of ["blog", "es/blog"]) {
+  test(`${list}: título, fecha, etiquetas e imagen viajan de la lista a la entrada`, () => {
+    const [, href, slug] = read(list).match(new RegExp(`href="/(${list}/(\\d{4}-[^"/]+))/"`));
+    for (const part of ["title", "meta", "tags", "image"]) {
+      const name = `view-transition-name: post-${part}-${slug};`;
+      assert.ok(read(list).includes(name), `lista sin ${part}`);
+      assert.ok(read(href).includes(name), `entrada sin ${part}`);
+    }
+  });
+}
