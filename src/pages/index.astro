@@ -182,6 +182,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         }
       };
 
+      // Sizes the intro so the whole sentence fits beside the photo. It measures a hidden
+      // copy, because #hero-intro is half typed and has long font-size transitions.
+      const fitIntroToContainer = (maxSize: number) => {
+        const container = introTarget?.parentElement;
+        if (!introTarget || !container) return;
+        const probe = document.createElement("span");
+        probe.textContent = `${introText}_`;
+        probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:100px";
+        container.append(probe);
+        const widthPerPx = probe.offsetWidth / 100;
+        probe.remove();
+        introTarget.style.fontSize = Math.min(maxSize, Math.floor(container.clientWidth / widthPerPx)) + "px";
+      };
+
       const typeText = async (target: HTMLElement, text: string, speed = typingSpeed, customCursor?: HTMLElement) => {
         const cursor = customCursor || createCursor();
         placeCursor(target, cursor);
@@ -208,6 +222,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       const startHeroSequence = async () => {
         if (!introTarget || !heroLines) return;
 
+        await document.fonts.load('1em "Special Elite"').catch(() => {});
+        introTarget.style.transition = "none";
+        fitIntroToContainer(Math.min(72, window.innerWidth * 0.07));
+        introTarget.getBoundingClientRect();
+        introTarget.style.transition = "";
         await delay(introStartDelay);
         await typeText(introTarget, introText);
         // No eliminar cursor global, ya no se usa
@@ -354,7 +373,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                 } else {
                   introTarget.style.opacity = finalOpacity;
                   introTarget.style.filter = `blur(${finalBlur}px)`;
-                  introTarget.style.fontSize = "clamp(1rem, 7vw, 2.8rem)";
+                  fitIntroToContainer(Math.min(44.8, window.innerWidth * 0.07));
                   if (nameSpan) nameSpan.style.color = `rgb(${finalColor[0]},${finalColor[1]},${finalColor[2]})`;
                   if (underline) underline.style.width = "100%";
                   heroLines?.classList.add("shrink-identities");

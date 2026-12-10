@@ -296,33 +296,29 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         }
       };
 
-      const fitIntroToContainer = (maxSize = 72) => {
-        if (!introTarget) return;
-        const container = introTarget.parentElement;
-        if (!container) return;
-        const currentPx = parseFloat(introTarget.style.fontSize);
-        let size = (currentPx > 0 && currentPx <= maxSize) ? currentPx : maxSize;
-        introTarget.style.fontSize = size + 'px';
-        while (size > 12) {
-          introTarget.getBoundingClientRect();
-          if (introTarget.offsetWidth <= container.clientWidth) break;
-          size -= 0.5;
-          introTarget.style.fontSize = size + 'px';
-        }
+      // Sizes the intro so the whole sentence fits beside the photo. It measures a hidden
+      // copy, because #hero-intro is half typed and has long font-size transitions.
+      const fitIntroToContainer = (maxSize) => {
+        const container = introTarget?.parentElement;
+        if (!introTarget || !container) return;
+        const probe = document.createElement("span");
+        probe.textContent = `${introText}_`;
+        probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:100px";
+        container.append(probe);
+        const widthPerPx = probe.offsetWidth / 100;
+        probe.remove();
+        introTarget.style.fontSize = Math.min(maxSize, Math.floor(container.clientWidth / widthPerPx)) + "px";
       };
 
       const typeText = async (target, text, speed = typingSpeed, customCursor) => {
         const cursor = customCursor || createCursor();
         placeCursor(target, cursor);
         const line = target.closest('.hero-identity-line');
-        const isIntro = target === introTarget || introTarget?.contains(target);
         for (const character of text) {
           target.insertBefore(document.createTextNode(character), cursor);
           if (line) {
             fitLineToContainer(line);
             revealLine(line);
-          } else if (isIntro) {
-            fitIntroToContainer(72);
           }
           await delay(speed);
         }
@@ -332,9 +328,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       const startHeroSequence = async () => {
         if (!introTarget || !heroLines) return;
 
+        await document.fonts.load('1em "Special Elite"').catch(() => {});
+        introTarget.style.transition = "none";
+        fitIntroToContainer(Math.min(72, window.innerWidth * 0.07));
+        introTarget.getBoundingClientRect();
+        introTarget.style.transition = "";
         await delay(introStartDelay);
         await typeText(introTarget, introText);
-        fitIntroToContainer(72);
         await delay(afterIntroPause);
 
         introTarget.classList.add("shrink");
