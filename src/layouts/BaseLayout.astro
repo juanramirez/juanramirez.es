@@ -3,6 +3,7 @@ import { ClientRouter } from "astro:transitions";
 import LocalePrompt from "../components/LocalePrompt.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import UnrollText from "../components/UnrollText.astro";
 import { localizedPath, type Locale } from "../lib/i18n";
 import "../styles/global.css";
 
@@ -65,5 +66,6 @@ const rssUrl = new URL("/rss.xml", Astro.site);
     </main>
     <SiteFooter />
     <LocalePrompt locale={locale} />
+    <UnrollText />
   </body>
 </html>
