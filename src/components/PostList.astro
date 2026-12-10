@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { marked } from "marked";
+import { getLocalizedContentSlug, toTagSlug, type Locale } from "../lib/i18n";
+import { readingTime } from "../utils/readingTime";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  locale: Locale;
+  id?: string;
+  showReadingTime?: boolean;
+}
+
+const { posts, locale, id, showReadingTime = false } = Astro.props;
+
+const text = locale === "es"
+  ? { dateLocale: "es-ES", by: "por", imageAlt: "Imagen destacada de", readMore: "Leer más" }
+  : { dateLocale: "en-US", by: "by", imageAlt: "Featured image for", readMore: "Read more" };
+const blogPath = locale === "es" ? "/es/blog" : "/blog";
+---
+
+<ul id={id} class="space-y-10">
+  {posts.map((post) => {
+    const postImage =
+      post.data.featured_image ?? post.data["featured-image"] ?? post.data.image;
+    const href = `${blogPath}/${getLocalizedContentSlug(post.slug, locale)}/`;
+
+    return (
+      <li class="space-y-3 border-b border-ink/10 pb-8">
+        <p class="text-sm text-muted">
+          <time datetime={post.data.date.toISOString()}>
+            {post.data.date.toLocaleDateString(text.dateLocale, {
+              year: "numeric",
+              month: "long",
+              day: "numeric"
+            })}
+          </time>
+          {" "}· {text.by} {post.data.author}
+          {showReadingTime && ` · ${readingTime(post.body ?? "")}`}
+        </p>
+        <h2 class="font-serif text-2xl font-semibold leading-tight">
+          <a href={href} set:html={post.data.title}></a>
+        </h2>
+        {postImage && (
+          <a href={href} tabindex="-1" class="block">
+            <img
+              src={postImage}
+              alt={`${text.imageAlt} ${post.data.title}`}
+              class="w-full rounded-md border border-ink/15 object-cover"
+              loading="lazy"
+            />
+          </a>
+        )}
+        <p class="text-muted" set:html={marked.parseInline(post.data.excerpt)} />
+        <p>
+          <a href={href} class="font-medium text-accent">
+            {text.readMore} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+        {post.data.tags.length > 0 && (
+          <ul class="flex flex-wrap gap-2 pt-1 text-sm text-muted">
+            {post.data.tags.map((tag) => (
+              <li>
+                <a
+                  href={`${blogPath}/tag/${toTagSlug(tag)}/`}
+                  class="inline-block rounded-full border border-ink/20 px-3 py-1 no-underline decoration-transparent"
+                >
+                  {tag}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    );
+  })}
+</ul>

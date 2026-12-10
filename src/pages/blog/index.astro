@@ -1,10 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import { marked } from "marked";
+import PostList from "../../components/PostList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-
-import { getLocalizedContentSlug, toTagSlug } from "../../lib/i18n";
-import { readingTime } from "../../utils/readingTime";
 
 const locale = "en";
 const posts = (await getCollection("blog"))
@@ -25,60 +22,7 @@ const posts = (await getCollection("blog"))
       </ol>
     </nav>
 
-        <ul id="blog-list" class="space-y-8">
-          {posts.map((post) => {
-            const postImage =
-              post.data.featured_image ?? post.data["featured-image"] ?? post.data.image;
-            return (
-              <li class="space-y-3 border-b border-ink/10 pb-6">
-                <p class="text-sm text-muted">
-                  <time datetime={post.data.date.toISOString()}>
-                    {post.data.date.toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric"
-                    })}
-                  </time>
-                  {" "}· by {post.data.author}
-                  {" "}· {readingTime(post.body ?? "")}
-                </p>
-                <h2 class="font-serif text-2xl font-semibold leading-tight">
-                  <a href={`/blog/${post.slug}/`} set:html={post.data.title}></a>
-                </h2>
-                {postImage ? (
-                  <div class="grid gap-4 md:grid-cols-9 md:items-start">
-                    <div class="md:col-span-4">
-                      <a href={`/blog/${post.slug}/`} tabindex="-1">
-                        <img
-                          src={postImage}
-                          alt={`Featured image for ${post.data.title}`}
-                          class="h-full w-full rounded-md border border-ink/15 object-cover"
-                          loading="lazy"
-                        />
-                      </a>
-                    </div>
-                    <p class="text-muted md:col-span-5" set:html={marked.parseInline(post.data.excerpt)} />
-                  </div>
-                ) : (
-                  <p class="text-muted" set:html={marked.parseInline(post.data.excerpt)} />
-                )}
-                {post.data.tags.length > 0 && (
-                  <ul class="flex flex-wrap gap-2 pt-1 text-sm text-muted">
-                    {post.data.tags.map((tag) => (
-                      <li>
-                        <a
-                          href={`/blog/tag/${toTagSlug(tag)}/`}
-                          class="inline-block rounded-full border border-ink/20 px-3 py-1 no-underline decoration-transparent"
-                        >
-                          {tag}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        <script type="module" src="/scripts/load-more.client.js" client:load></script>
+    <PostList posts={posts} locale="en" id="blog-list" showReadingTime />
+  </section>
+  <script type="module" src="/scripts/load-more.client.js" client:load></script>
 </BaseLayout>
