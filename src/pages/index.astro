@@ -61,333 +61,348 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </section>
 
   <script>
-    // Mostrar intro al hacer scroll solo en móvil
-    // El texto bajo el hero solo aparece tras la animación, en todos los tamaños
+    const init = () => {
+      // Both home pages' scripts stay registered once visited: each handles only its language.
+      if (document.documentElement.lang !== "en" || !document.getElementById("hero-intro")) return;
+      let aborted = false;
+      let removeScrollListener = () => {};
 
-    const introTarget = document.querySelector("#hero-intro") as HTMLElement | null;
-    const heroLines = document.querySelector("#hero-lines") as HTMLElement | null;
-    const heroImage = document.querySelector("#hero-image") as HTMLImageElement | null;
-    const defaultHeroImage = "/images/profile/juan.png";
-    const introStartDelay = 250;
-    const afterIntroPause = 1200; // Pausa tras 'I am Juan Ramírez'
-    const introPrefix = "I AM";
-    const introName = "JUAN RAMÍREZ";
-    const introText = `${introPrefix} ${introName}`;
+      // Mostrar intro al hacer scroll solo en móvil
+      // El texto bajo el hero solo aparece tras la animación, en todos los tamaños
 
-    const heroImages = [
-      "/images/hero/abi-survivor.jpeg",
-      "/images/hero/father-husband.jpeg",
-      "/images/hero/writer.jpeg",
-      "/images/hero/adapted-runner.png",
-      "/images/hero/developer.png",
-    ];
+      const introTarget = document.querySelector("#hero-intro") as HTMLElement | null;
+      const heroLines = document.querySelector("#hero-lines") as HTMLElement | null;
+      const heroImage = document.querySelector("#hero-image") as HTMLImageElement | null;
+      const defaultHeroImage = "/images/profile/juan.png";
+      const introStartDelay = 250;
+      const afterIntroPause = 1200; // Pausa tras 'I am Juan Ramírez'
+      const introPrefix = "I AM";
+      const introName = "JUAN RAMÍREZ";
+      const introText = `${introPrefix} ${introName}`;
 
-    const typingSpeed = 45;
-    const editTypingSpeed = 55;
-    const linePause = 1100;
-    const editPause = 620;
-    const timers: number[] = [];
-    let heroAnimationActive = true;
-    let lastScrollTime = 0;
-    let sharedLineSize: number | null = null;
-    let cachedMainLines: HTMLElement[] | null = null;
-    document.documentElement.style.overflowAnchor = 'none';
-    // Crea un cursor independiente para cada animación paralela
-    const createCursor = () => {
-      const cursor = document.createElement("span");
-      cursor.className = "hero-edit-cursor";
-      cursor.textContent = "_";
-      return cursor;
-    };
+      const heroImages = [
+        "/images/hero/abi-survivor.jpeg",
+        "/images/hero/father-husband.jpeg",
+        "/images/hero/writer.jpeg",
+        "/images/hero/adapted-runner.png",
+        "/images/hero/developer.png",
+      ];
 
-    const setHeroImage = (indexOrSrc: number | string) => {
-      if (!heroImage) {
-        return;
-      }
-
-      const nextImage = typeof indexOrSrc === "string"
-        ? indexOrSrc
-        : (heroImages[indexOrSrc] ?? heroImages[0]);
-
-      if (heroImage.getAttribute("src") === nextImage) {
-        return;
-      }
-
-      heroImage.classList.add("opacity-0");
-
-      window.setTimeout(() => {
-        heroImage.setAttribute("src", nextImage);
-        heroImage.classList.remove("opacity-0");
-      }, 120);
-    };
-
-    setHeroImage(defaultHeroImage);
-
-    const delay = (ms: number) =>
-      new Promise<void>((resolve) => {
-        timers.push(window.setTimeout(resolve, ms));
-      });
-
-    const placeCursor = (target: HTMLElement, cursor: HTMLElement) => {
-      target.append(cursor);
-    };
-
-    const getMainLines = (): HTMLElement[] => {
-      if (cachedMainLines) return cachedMainLines;
-      const lines = (['hero-husband-prefix', 'hero-writer-prefix', 'hero-runner-prefix', 'hero-developer-prefix'] as const)
-        .map(id => document.getElementById(id)?.closest('.hero-identity-line'))
-        .filter((el): el is HTMLElement => el instanceof HTMLElement);
-      const abiLine = document.getElementById('hero-abi')?.closest('.hero-identity-line');
-      if (abiLine instanceof HTMLElement) lines.push(abiLine);
-      cachedMainLines = lines;
-      return cachedMainLines;
-    };
-
-    const fitLineToContainer = (line: HTMLElement) => {
-      const mainLines = getMainLines();
-      if (!mainLines.includes(line)) return;
-      mainLines.forEach(l => { l.style.transition = 'none'; });
-      mainLines[0].getBoundingClientRect();
-      const MAX = 40;
-      let size = sharedLineSize ?? MAX;
-      mainLines.forEach(l => l.style.setProperty('--fit-font-size', size + 'px'));
-      while (size > 10) {
-        mainLines[0].getBoundingClientRect();
-        if (!mainLines.some(l => l.scrollWidth > l.offsetWidth)) break;
-        size -= 0.5;
-        mainLines.forEach(l => l.style.setProperty('--fit-font-size', size + 'px'));
-      }
-      sharedLineSize = size;
-      requestAnimationFrame(() => mainLines.forEach(l => { l.style.transition = ''; }));
-    };
-
-    const revealLine = (el: Element | null) => {
-      if (!(el instanceof HTMLElement)) return;
-      if (window.innerWidth >= 640) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.visualViewport?.height ?? window.innerHeight;
-      const now = Date.now();
-      if (now - lastScrollTime < 150) return;
-      const neededScroll = rect.bottom - (vh - 20);
-      if (neededScroll > 0) {
-        lastScrollTime = now;
-        window.scrollTo({ top: window.scrollY + neededScroll, behavior: 'smooth' });
-      }
-    };
-
-    const typeText = async (target: HTMLElement, text: string, speed = typingSpeed, customCursor?: HTMLElement) => {
-      const cursor = customCursor || createCursor();
-      placeCursor(target, cursor);
-      const line = target.closest('.hero-identity-line') as HTMLElement | null;
-      for (const character of text) {
-        target.insertBefore(document.createTextNode(character), cursor);
-        if (line) {
-          fitLineToContainer(line);
-          revealLine(line);
-        }
-        await delay(speed);
-      }
-      cursor.remove();
-    };
-
-    const typeSegments = async (segments: { target: HTMLElement | null; text: string }[]) => {
-      for (const segment of segments) {
-        if (segment.target) {
-          await typeText(segment.target, segment.text);
-        }
-      }
-    };
-
-    const startHeroSequence = async () => {
-      if (!introTarget || !heroLines) return;
-
-      await delay(introStartDelay);
-      await typeText(introTarget, introText);
-      // No eliminar cursor global, ya no se usa
-      await delay(afterIntroPause);
-      // Forzar tamaño pequeño y blur antes de mostrar líneas
-      introTarget.classList.add("shrink");
-      introTarget.classList.add("is-dimmed");
-      introTarget.style.fontSize = "clamp(1rem, 2vw, 1.5rem)";
-      introTarget.style.opacity = 0.34;
-      introTarget.style.filter = "blur(1.8px)";
-      introTarget.innerHTML = `${introPrefix} <span class=\"hero-intro-name\">${introName}</span><span class=\"hero-underline\"></span>`;
-      // Ajustar tamaño final más pequeño
-      introTarget.style.fontSize = "clamp(1.2rem, 3vw, 2rem)";
-      introTarget.getBoundingClientRect();
-      sharedLineSize = parseFloat(getComputedStyle(introTarget).fontSize);
-      heroLines.classList.add("is-visible");
-
-      const husbandPrefix = document.querySelector("#hero-husband-prefix") as HTMLElement | null;
-      const husbandInsert = document.querySelector("#hero-husband-insert") as HTMLElement | null;
-      const husbandBase = document.querySelector("#hero-husband-base") as HTMLElement | null;
-      const writerInsert = document.querySelector("#hero-writer-insert") as HTMLElement | null;
-      const writerPrefix = document.querySelector("#hero-writer-prefix") as HTMLElement | null;
-      const writerBase = document.querySelector("#hero-writer-base") as HTMLElement | null;
-      const runnerPrefix = document.querySelector("#hero-runner-prefix") as HTMLElement | null;
-      const runnerInsert = document.querySelector("#hero-runner-insert") as HTMLElement | null;
-      const runnerBase = document.querySelector("#hero-runner-base") as HTMLElement | null;
-      const developerPrefix = document.querySelector("#hero-developer-prefix") as HTMLElement | null;
-      const developerInsert = document.querySelector("#hero-developer-insert") as HTMLElement | null;
-      const developerBase = document.querySelector("#hero-developer-base") as HTMLElement | null;
-      const abiTarget = document.querySelector("#hero-abi") as HTMLElement | null;
-      const abiNote = document.getElementById("abi-note");
-
-      // Escribir las líneas base con efecto typewriter
-      setHeroImage(1);
-      await typeText(husbandPrefix, "I'm a ");
-      await typeText(husbandBase, "husband");
-      await delay(linePause);
-
-      setHeroImage(2);
-      await typeText(writerPrefix, "I'm ");
-      await typeText(writerBase, "a writer");
-      await delay(linePause);
-
-      setHeroImage(3);
-      await typeText(runnerPrefix, "I'm a");
-      await typeText(runnerBase, " runner");
-      await delay(linePause);
-
-      setHeroImage(4);
-      await typeText(developerPrefix, "I'm a ");
-      await typeText(developerBase, "software developer");
-      await delay(linePause);
-
-      // ABI primero, luego añadidos y 'I'm still alive' en paralelo
-      if (abiTarget && runnerInsert && developerInsert && husbandInsert && writerInsert) {
-        // Mostrar primero 'I'm a brain tumor survivor' con efecto typewriter
-        setHeroImage(0); // Imagen actual para survivor
-        runnerInsert.textContent = "";
-        developerInsert.textContent = "";
-        husbandInsert.textContent = "";
-        writerInsert.textContent = "";
-        abiTarget.textContent = "";
-        // Creamos un span para 'I'm a brain tumor survivor'
-        const survivorSpan = document.createElement('span');
-        abiTarget.appendChild(survivorSpan);
-        await typeText(survivorSpan, "I'm a brain tumor survivor");
-        await delay(900);
-        // Ahora mostrar 'I have an ABI*' debajo, con otra imagen
-        setHeroImage("/images/hero/abi-diagnosis.png");
-        const abiSpan = document.createElement('span');
-        abiSpan.style.display = 'block';
-        abiTarget.appendChild(abiSpan);
-        await typeText(abiSpan, "I have an ABI*");
-        if (abiNote) {
-          abiNote.style.display = "block";
-          // Typewriter para el asterisco y explicación
-          const abiType = '* ABI stands for ';
-          abiNote.textContent = '';
-          for (let i = 0; i < abiType.length; i++) {
-            abiNote.textContent += abiType[i];
-            await new Promise(res => setTimeout(res, 22));
-          }
-          // Ahora el enlace, también con efecto máquina de escribir
-          const link = document.createElement('a');
-          link.href = 'https://en.wikipedia.org/wiki/Acquired_brain_injury';
-          link.target = '_blank';
-          link.rel = 'noopener';
-          link.className = 'underline text-accent hover:text-[#F05A3A]';
-          const linkText = 'Acquired Brain Injury';
-          link.textContent = '';
-          abiNote.appendChild(link);
-          for (let i = 0; i < linkText.length; i++) {
-            link.textContent += linkText[i];
-            await new Promise(res => setTimeout(res, 22));
-          }
-        }
-        await delay(300);
-        // Ahora añadidos y 'I'm still alive' en paralelo
-        const aliveTarget = document.querySelector("#hero-alive") as HTMLElement | null;
-        if (aliveTarget) {
-          setHeroImage("/images/hero/alive.jpeg");
-          await delay(linePause);
-          // Efecto progresivo para restaurar el color de 'I am Juan Ramírez' mientras se escribe 'I'm still alive'
-          const introTarget = document.querySelector("#hero-intro");
-          if (introTarget) {
-            // Quitar clases de difuminado si existen
-            introTarget.classList.remove("is-dimmed");
-            introTarget.classList.remove("shrink");
-            // Animar color, opacidad, blur y font-size progresivamente (más rápido y menos grande)
-            const duration = 350; // antes 1200
-            const start = performance.now();
-            const initialOpacity = 0.34;
-            const finalOpacity = 1;
-            const initialBlur = 1.8;
-            const finalBlur = 0;
-            const initialColor = [167, 159, 143]; // #a79f8f
-            const finalColor = [17, 17, 17]; // #111
-            const minFont = 22; // px (aprox clamp(1.1rem, 2.8vw, 2.1rem))
-            const maxFont = Math.min(34, Math.round(window.innerWidth * 0.07));
-            const nameSpan = introTarget.querySelector('.hero-intro-name');
-            function lerp(a, b, t) { return a + (b - a) * t; }
-            const underline = introTarget.querySelector('.hero-underline');
-            function animateRestore(now) {
-              const elapsed = Math.min(now - start, duration);
-              const t = elapsed / duration;
-              const opacity = lerp(initialOpacity, finalOpacity, t);
-              const blur = lerp(initialBlur, finalBlur, t);
-              const fontSize = lerp(minFont, maxFont, t);
-              introTarget.style.opacity = opacity;
-              introTarget.style.filter = `blur(${blur}px)`;
-              introTarget.style.fontSize = fontSize + "px";
-              const r = Math.round(lerp(initialColor[0], finalColor[0], t));
-              const g = Math.round(lerp(initialColor[1], finalColor[1], t));
-              const b = Math.round(lerp(initialColor[2], finalColor[2], t));
-              if (nameSpan) nameSpan.style.color = `rgb(${r},${g},${b})`;
-              // El subrayado crece desde el principio pero mucho más lento (t^0.2)
-              if (underline) {
-                const underlineProgress = Math.pow(Math.max(0, Math.min(t, 1)), 0.2);
-                underline.style.width = `${Math.round(underlineProgress * 100)}%`;
-              }
-              if (elapsed < duration) {
-                requestAnimationFrame(animateRestore);
-              } else {
-                introTarget.style.opacity = finalOpacity;
-                introTarget.style.filter = `blur(${finalBlur}px)`;
-                introTarget.style.fontSize = "clamp(1rem, 7vw, 2.8rem)";
-                if (nameSpan) nameSpan.style.color = `rgb(${finalColor[0]},${finalColor[1]},${finalColor[2]})`;
-                if (underline) underline.style.width = "100%";
-                heroLines?.classList.add("shrink-identities");
-              }
-            }
-            requestAnimationFrame(animateRestore);
-          }
-          const texts = [
-            { target: runnerInsert, text: "n adaptive" },
-            { target: developerInsert, text: "former " },
-            { target: husbandInsert, text: "father and " },
-            { target: writerInsert, text: "still " },
-            { target: aliveTarget, text: "I'M STILL ALIVE" },
-          ];
-          const totalDuration = 2500;
-          const speeds = texts.map(t => t.text.length ? Math.floor(totalDuration / t.text.length) : typingSpeed);
-          await Promise.all(texts.map((t, i) => typeText(t.target, t.text, speeds[i], createCursor())));
-        }
-      }
-      heroAnimationActive = false;
-    };
-
-    startHeroSequence();
-
-    const introSection = document.getElementById("intro-hidden");
-    if (introSection) {
-      const updateIntroVisibility = () => {
-        if (heroAnimationActive) return;
-        const visible = introSection.getBoundingClientRect().top < window.innerHeight - 40;
-        introSection.classList.toggle("opacity-0", !visible);
-        introSection.classList.toggle("pointer-events-none", !visible);
-        introSection.classList.toggle("opacity-100", visible);
+      const typingSpeed = 45;
+      const editTypingSpeed = 55;
+      const linePause = 1100;
+      const editPause = 620;
+      const timers: number[] = [];
+      let heroAnimationActive = true;
+      let lastScrollTime = 0;
+      let sharedLineSize: number | null = null;
+      let cachedMainLines: HTMLElement[] | null = null;
+      document.documentElement.style.overflowAnchor = 'none';
+      // Crea un cursor independiente para cada animación paralela
+      const createCursor = () => {
+        const cursor = document.createElement("span");
+        cursor.className = "hero-edit-cursor";
+        cursor.textContent = "_";
+        return cursor;
       };
-      window.addEventListener('scroll', updateIntroVisibility, { passive: true });
-      // Handle page loaded already scrolled
-      if (window.scrollY > 50) updateIntroVisibility();
-    }
 
-    window.addEventListener("pagehide", () => {
-      timers.forEach((timer) => window.clearTimeout(timer));
-    });
+      const setHeroImage = (indexOrSrc: number | string) => {
+        if (!heroImage) {
+          return;
+        }
+
+        const nextImage = typeof indexOrSrc === "string"
+          ? indexOrSrc
+          : (heroImages[indexOrSrc] ?? heroImages[0]);
+
+        if (heroImage.getAttribute("src") === nextImage) {
+          return;
+        }
+
+        heroImage.classList.add("opacity-0");
+
+        window.setTimeout(() => {
+          heroImage.setAttribute("src", nextImage);
+          heroImage.classList.remove("opacity-0");
+        }, 120);
+      };
+
+      setHeroImage(defaultHeroImage);
+
+      const delay = (ms: number) =>
+        new Promise<void>((resolve) => {
+          if (aborted) return;
+          timers.push(window.setTimeout(resolve, ms));
+        });
+
+      const placeCursor = (target: HTMLElement, cursor: HTMLElement) => {
+        target.append(cursor);
+      };
+
+      const getMainLines = (): HTMLElement[] => {
+        if (cachedMainLines) return cachedMainLines;
+        const lines = (['hero-husband-prefix', 'hero-writer-prefix', 'hero-runner-prefix', 'hero-developer-prefix'] as const)
+          .map(id => document.getElementById(id)?.closest('.hero-identity-line'))
+          .filter((el): el is HTMLElement => el instanceof HTMLElement);
+        const abiLine = document.getElementById('hero-abi')?.closest('.hero-identity-line');
+        if (abiLine instanceof HTMLElement) lines.push(abiLine);
+        cachedMainLines = lines;
+        return cachedMainLines;
+      };
+
+      const fitLineToContainer = (line: HTMLElement) => {
+        const mainLines = getMainLines();
+        if (!mainLines.includes(line)) return;
+        mainLines.forEach(l => { l.style.transition = 'none'; });
+        mainLines[0].getBoundingClientRect();
+        const MAX = 40;
+        let size = sharedLineSize ?? MAX;
+        mainLines.forEach(l => l.style.setProperty('--fit-font-size', size + 'px'));
+        while (size > 10) {
+          mainLines[0].getBoundingClientRect();
+          if (!mainLines.some(l => l.scrollWidth > l.offsetWidth)) break;
+          size -= 0.5;
+          mainLines.forEach(l => l.style.setProperty('--fit-font-size', size + 'px'));
+        }
+        sharedLineSize = size;
+        requestAnimationFrame(() => mainLines.forEach(l => { l.style.transition = ''; }));
+      };
+
+      const revealLine = (el: Element | null) => {
+        if (!(el instanceof HTMLElement)) return;
+        if (window.innerWidth >= 640) return;
+        const rect = el.getBoundingClientRect();
+        const vh = window.visualViewport?.height ?? window.innerHeight;
+        const now = Date.now();
+        if (now - lastScrollTime < 150) return;
+        const neededScroll = rect.bottom - (vh - 20);
+        if (neededScroll > 0) {
+          lastScrollTime = now;
+          window.scrollTo({ top: window.scrollY + neededScroll, behavior: 'smooth' });
+        }
+      };
+
+      const typeText = async (target: HTMLElement, text: string, speed = typingSpeed, customCursor?: HTMLElement) => {
+        const cursor = customCursor || createCursor();
+        placeCursor(target, cursor);
+        const line = target.closest('.hero-identity-line') as HTMLElement | null;
+        for (const character of text) {
+          target.insertBefore(document.createTextNode(character), cursor);
+          if (line) {
+            fitLineToContainer(line);
+            revealLine(line);
+          }
+          await delay(speed);
+        }
+        cursor.remove();
+      };
+
+      const typeSegments = async (segments: { target: HTMLElement | null; text: string }[]) => {
+        for (const segment of segments) {
+          if (segment.target) {
+            await typeText(segment.target, segment.text);
+          }
+        }
+      };
+
+      const startHeroSequence = async () => {
+        if (!introTarget || !heroLines) return;
+
+        await delay(introStartDelay);
+        await typeText(introTarget, introText);
+        // No eliminar cursor global, ya no se usa
+        await delay(afterIntroPause);
+        // Forzar tamaño pequeño y blur antes de mostrar líneas
+        introTarget.classList.add("shrink");
+        introTarget.classList.add("is-dimmed");
+        introTarget.style.fontSize = "clamp(1rem, 2vw, 1.5rem)";
+        introTarget.style.opacity = 0.34;
+        introTarget.style.filter = "blur(1.8px)";
+        introTarget.innerHTML = `${introPrefix} <span class=\"hero-intro-name\">${introName}</span><span class=\"hero-underline\"></span>`;
+        // Ajustar tamaño final más pequeño
+        introTarget.style.fontSize = "clamp(1.2rem, 3vw, 2rem)";
+        introTarget.getBoundingClientRect();
+        sharedLineSize = parseFloat(getComputedStyle(introTarget).fontSize);
+        heroLines.classList.add("is-visible");
+
+        const husbandPrefix = document.querySelector("#hero-husband-prefix") as HTMLElement | null;
+        const husbandInsert = document.querySelector("#hero-husband-insert") as HTMLElement | null;
+        const husbandBase = document.querySelector("#hero-husband-base") as HTMLElement | null;
+        const writerInsert = document.querySelector("#hero-writer-insert") as HTMLElement | null;
+        const writerPrefix = document.querySelector("#hero-writer-prefix") as HTMLElement | null;
+        const writerBase = document.querySelector("#hero-writer-base") as HTMLElement | null;
+        const runnerPrefix = document.querySelector("#hero-runner-prefix") as HTMLElement | null;
+        const runnerInsert = document.querySelector("#hero-runner-insert") as HTMLElement | null;
+        const runnerBase = document.querySelector("#hero-runner-base") as HTMLElement | null;
+        const developerPrefix = document.querySelector("#hero-developer-prefix") as HTMLElement | null;
+        const developerInsert = document.querySelector("#hero-developer-insert") as HTMLElement | null;
+        const developerBase = document.querySelector("#hero-developer-base") as HTMLElement | null;
+        const abiTarget = document.querySelector("#hero-abi") as HTMLElement | null;
+        const abiNote = document.getElementById("abi-note");
+
+        // Escribir las líneas base con efecto typewriter
+        setHeroImage(1);
+        await typeText(husbandPrefix, "I'm a ");
+        await typeText(husbandBase, "husband");
+        await delay(linePause);
+
+        setHeroImage(2);
+        await typeText(writerPrefix, "I'm ");
+        await typeText(writerBase, "a writer");
+        await delay(linePause);
+
+        setHeroImage(3);
+        await typeText(runnerPrefix, "I'm a");
+        await typeText(runnerBase, " runner");
+        await delay(linePause);
+
+        setHeroImage(4);
+        await typeText(developerPrefix, "I'm a ");
+        await typeText(developerBase, "software developer");
+        await delay(linePause);
+
+        // ABI primero, luego añadidos y 'I'm still alive' en paralelo
+        if (abiTarget && runnerInsert && developerInsert && husbandInsert && writerInsert) {
+          // Mostrar primero 'I'm a brain tumor survivor' con efecto typewriter
+          setHeroImage(0); // Imagen actual para survivor
+          runnerInsert.textContent = "";
+          developerInsert.textContent = "";
+          husbandInsert.textContent = "";
+          writerInsert.textContent = "";
+          abiTarget.textContent = "";
+          // Creamos un span para 'I'm a brain tumor survivor'
+          const survivorSpan = document.createElement('span');
+          abiTarget.appendChild(survivorSpan);
+          await typeText(survivorSpan, "I'm a brain tumor survivor");
+          await delay(900);
+          // Ahora mostrar 'I have an ABI*' debajo, con otra imagen
+          setHeroImage("/images/hero/abi-diagnosis.png");
+          const abiSpan = document.createElement('span');
+          abiSpan.style.display = 'block';
+          abiTarget.appendChild(abiSpan);
+          await typeText(abiSpan, "I have an ABI*");
+          if (abiNote) {
+            abiNote.style.display = "block";
+            // Typewriter para el asterisco y explicación
+            const abiType = '* ABI stands for ';
+            abiNote.textContent = '';
+            for (let i = 0; i < abiType.length; i++) {
+              abiNote.textContent += abiType[i];
+              await delay(22);
+            }
+            // Ahora el enlace, también con efecto máquina de escribir
+            const link = document.createElement('a');
+            link.href = 'https://en.wikipedia.org/wiki/Acquired_brain_injury';
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.className = 'underline text-accent hover:text-[#F05A3A]';
+            const linkText = 'Acquired Brain Injury';
+            link.textContent = '';
+            abiNote.appendChild(link);
+            for (let i = 0; i < linkText.length; i++) {
+              link.textContent += linkText[i];
+              await delay(22);
+            }
+          }
+          await delay(300);
+          // Ahora añadidos y 'I'm still alive' en paralelo
+          const aliveTarget = document.querySelector("#hero-alive") as HTMLElement | null;
+          if (aliveTarget) {
+            setHeroImage("/images/hero/alive.jpeg");
+            await delay(linePause);
+            // Efecto progresivo para restaurar el color de 'I am Juan Ramírez' mientras se escribe 'I'm still alive'
+            const introTarget = document.querySelector("#hero-intro");
+            if (introTarget) {
+              // Quitar clases de difuminado si existen
+              introTarget.classList.remove("is-dimmed");
+              introTarget.classList.remove("shrink");
+              // Animar color, opacidad, blur y font-size progresivamente (más rápido y menos grande)
+              const duration = 350; // antes 1200
+              const start = performance.now();
+              const initialOpacity = 0.34;
+              const finalOpacity = 1;
+              const initialBlur = 1.8;
+              const finalBlur = 0;
+              const initialColor = [167, 159, 143]; // #a79f8f
+              const finalColor = [17, 17, 17]; // #111
+              const minFont = 22; // px (aprox clamp(1.1rem, 2.8vw, 2.1rem))
+              const maxFont = Math.min(34, Math.round(window.innerWidth * 0.07));
+              const nameSpan = introTarget.querySelector('.hero-intro-name');
+              function lerp(a, b, t) { return a + (b - a) * t; }
+              const underline = introTarget.querySelector('.hero-underline');
+              function animateRestore(now) {
+                if (aborted) return;
+                const elapsed = Math.min(now - start, duration);
+                const t = elapsed / duration;
+                const opacity = lerp(initialOpacity, finalOpacity, t);
+                const blur = lerp(initialBlur, finalBlur, t);
+                const fontSize = lerp(minFont, maxFont, t);
+                introTarget.style.opacity = opacity;
+                introTarget.style.filter = `blur(${blur}px)`;
+                introTarget.style.fontSize = fontSize + "px";
+                const r = Math.round(lerp(initialColor[0], finalColor[0], t));
+                const g = Math.round(lerp(initialColor[1], finalColor[1], t));
+                const b = Math.round(lerp(initialColor[2], finalColor[2], t));
+                if (nameSpan) nameSpan.style.color = `rgb(${r},${g},${b})`;
+                // El subrayado crece desde el principio pero mucho más lento (t^0.2)
+                if (underline) {
+                  const underlineProgress = Math.pow(Math.max(0, Math.min(t, 1)), 0.2);
+                  underline.style.width = `${Math.round(underlineProgress * 100)}%`;
+                }
+                if (elapsed < duration) {
+                  requestAnimationFrame(animateRestore);
+                } else {
+                  introTarget.style.opacity = finalOpacity;
+                  introTarget.style.filter = `blur(${finalBlur}px)`;
+                  introTarget.style.fontSize = "clamp(1rem, 7vw, 2.8rem)";
+                  if (nameSpan) nameSpan.style.color = `rgb(${finalColor[0]},${finalColor[1]},${finalColor[2]})`;
+                  if (underline) underline.style.width = "100%";
+                  heroLines?.classList.add("shrink-identities");
+                }
+              }
+              requestAnimationFrame(animateRestore);
+            }
+            const texts = [
+              { target: runnerInsert, text: "n adaptive" },
+              { target: developerInsert, text: "former " },
+              { target: husbandInsert, text: "father and " },
+              { target: writerInsert, text: "still " },
+              { target: aliveTarget, text: "I'M STILL ALIVE" },
+            ];
+            const totalDuration = 2500;
+            const speeds = texts.map(t => t.text.length ? Math.floor(totalDuration / t.text.length) : typingSpeed);
+            await Promise.all(texts.map((t, i) => typeText(t.target, t.text, speeds[i], createCursor())));
+          }
+        }
+        heroAnimationActive = false;
+      };
+
+      startHeroSequence();
+
+      const introSection = document.getElementById("intro-hidden");
+      if (introSection) {
+        const updateIntroVisibility = () => {
+          if (heroAnimationActive) return;
+          const visible = introSection.getBoundingClientRect().top < window.innerHeight - 40;
+          introSection.classList.toggle("opacity-0", !visible);
+          introSection.classList.toggle("pointer-events-none", !visible);
+          introSection.classList.toggle("opacity-100", visible);
+        };
+        window.addEventListener('scroll', updateIntroVisibility, { passive: true });
+        removeScrollListener = () => window.removeEventListener('scroll', updateIntroVisibility);
+        // Handle page loaded already scrolled
+        if (window.scrollY > 50) updateIntroVisibility();
+      }
+
+      document.addEventListener("astro:before-swap", () => {
+        aborted = true;
+        timers.forEach((timer) => window.clearTimeout(timer));
+        removeScrollListener();
+        document.documentElement.style.overflowAnchor = '';
+      }, { once: true });
+    };
+
+    document.addEventListener("astro:page-load", init);
   </script>
 
   <style>
