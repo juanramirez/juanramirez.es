@@ -10,7 +10,14 @@ interface Props {
 const { host, siteId, pageId, locale = "en", heading = "Comments" } = Astro.props;
 ---
 
-<section class="mt-10 border-t border-ink/15 pt-8" id="comments">
+<section
+  class="mt-10 border-t border-ink/15 pt-8"
+  id="comments"
+  data-host={host}
+  data-site-id={siteId}
+  data-page-id={pageId}
+  data-locale={locale}
+>
   <h2 class="mb-4 font-serif text-2xl">{heading}</h2>
   <div id="remark42"></div>
 </section>
@@ -23,20 +30,43 @@ const { host, siteId, pageId, locale = "en", heading = "Comments" } = Astro.prop
   }
 </style>
 
-<script is:inline define:vars={{ host, siteId, pageId, locale }}>
-  var remark_config = {
-    host: host,
-    site_id: siteId,
-    page_id: pageId,
-    locale: locale,
-    components: ['embed'],
+<script>
+  const w = window as typeof window & {
+    remark_config?: Record<string, unknown>;
+    REMARK42?: { createInstance: (config: Record<string, unknown>) => void; destroy: () => void };
+    __remark42Loading?: boolean;
   };
-  (function(c) {
-    for (var i = 0; i < c.length; i++) {
-      var d = document, s = d.createElement('script');
-      s.src = remark_config.host + '/web/' + c[i] + '.js';
-      s.defer = true;
-      (d.head || d.body).appendChild(s);
+
+  const init = () => {
+    const section = document.getElementById("comments");
+    if (!section?.dataset.host) return;
+    const { host, siteId, pageId, locale } = section.dataset;
+
+    const config = {
+      host,
+      site_id: siteId,
+      page_id: pageId,
+      locale,
+      components: ["embed"],
+      // Same value Remark42 uses by default, so existing threads are kept.
+      url: location.origin + location.pathname,
+    };
+    w.remark_config = config;
+
+    if (w.REMARK42) {
+      w.REMARK42.createInstance(config);
+    } else if (!w.__remark42Loading) {
+      // embed.js is loaded once; it creates the first widget from remark_config.
+      w.__remark42Loading = true;
+      const script = document.createElement("script");
+      script.src = `${host}/web/embed.js`;
+      script.defer = true;
+      script.onerror = () => { w.__remark42Loading = false; };
+      document.head.appendChild(script);
     }
-  })(remark_config.components);
+
+    document.addEventListener("astro:before-swap", () => w.REMARK42?.destroy(), { once: true });
+  };
+
+  document.addEventListener("astro:page-load", init);
 </script>
