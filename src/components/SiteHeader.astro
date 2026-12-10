@@ -251,6 +251,8 @@ const isPathActive = (href: string) => {
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label={openLabel}
+      data-open-label={openLabel}
+      data-close-label={closeLabel}
     >
       <svg id="icon-menu" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="3" y1="6" x2="21" y2="6" />
@@ -319,31 +321,31 @@ const isPathActive = (href: string) => {
   </div>
 </header>
 
-<script define:vars={{ openLabel, closeLabel }}>
-  const toggle = document.getElementById("mobile-menu-toggle");
-  const menu = document.getElementById("mobile-menu");
-  const iconMenu = document.getElementById("icon-menu");
-  const iconClose = document.getElementById("icon-close");
+<script>
+  const init = () => {
+    const toggle = document.getElementById("mobile-menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    if (!toggle || !menu) return;
 
-  if (toggle && menu) {
-    toggle.addEventListener("click", () => {
-      const isOpen = menu.classList.contains("hidden");
+    const setOpen = (isOpen: boolean) => {
       menu.classList.toggle("hidden", !isOpen);
       toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.setAttribute("aria-label", isOpen ? closeLabel : openLabel);
-      iconMenu?.classList.toggle("hidden", isOpen);
-      iconClose?.classList.toggle("hidden", !isOpen);
-    });
+      toggle.setAttribute("aria-label", (isOpen ? toggle.dataset.closeLabel : toggle.dataset.openLabel) ?? "");
+      document.getElementById("icon-menu")?.classList.toggle("hidden", isOpen);
+      document.getElementById("icon-close")?.classList.toggle("hidden", !isOpen);
+    };
 
-    document.addEventListener("keydown", (e) => {
+    toggle.addEventListener("click", () => setOpen(menu.classList.contains("hidden")));
+
+    const onKeydown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !menu.classList.contains("hidden")) {
-        menu.classList.add("hidden");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", openLabel);
-        iconMenu?.classList.remove("hidden");
-        iconClose?.classList.add("hidden");
+        setOpen(false);
         toggle.focus();
       }
-    });
-  }
+    };
+    document.addEventListener("keydown", onKeydown);
+    document.addEventListener("astro:before-swap", () => document.removeEventListener("keydown", onKeydown), { once: true });
+  };
+
+  document.addEventListener("astro:page-load", init);
 </script>

@@ -19,24 +19,28 @@ const englishPath = switchLocalePath(Astro.url.pathname, "en");
 ></div>
 
 <script>
-  const prompt = document.getElementById("locale-prompt");
+  const init = () => {
+    const prompt = document.getElementById("locale-prompt");
 
-  if (prompt instanceof HTMLElement) {
-    const currentLocale = prompt.dataset.currentLocale;
-    const spanishPath = prompt.dataset.spanishPath;
-    const englishPath = prompt.dataset.englishPath;
-    const preferredLocale = window.localStorage.getItem("preferred-locale");
+    if (prompt instanceof HTMLElement) {
+      const currentLocale = prompt.dataset.currentLocale;
+      const spanishPath = prompt.dataset.spanishPath;
+      const englishPath = prompt.dataset.englishPath;
+      const preferredLocale = window.localStorage.getItem("preferred-locale");
 
-    if (!preferredLocale) {
-      const browserLocales = navigator.languages?.length ? navigator.languages : [navigator.language];
-      const browserPrefersSpanish = browserLocales.some((l) => l.toLowerCase().startsWith("es"));
-      const browserLocale = browserPrefersSpanish ? "es" : "en";
+      if (!preferredLocale) {
+        const browserLocales = navigator.languages?.length ? navigator.languages : [navigator.language];
+        const browserPrefersSpanish = browserLocales.some((l) => l.toLowerCase().startsWith("es"));
+        const browserLocale = browserPrefersSpanish ? "es" : "en";
 
-      if (browserLocale !== currentLocale) {
-        window.localStorage.setItem("preferred-locale", browserLocale);
-        window.location.href = browserLocale === "es" ? spanishPath! : englishPath!;
+        if (browserLocale !== currentLocale) {
+          window.localStorage.setItem("preferred-locale", browserLocale);
+          window.location.href = browserLocale === "es" ? spanishPath! : englishPath!;
+        }
       }
     }
-  }
+  };
+
+  document.addEventListener("astro:page-load", init);
 </script>
 
