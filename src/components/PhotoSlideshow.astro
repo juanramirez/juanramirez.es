@@ -13,7 +13,7 @@ const { id, images } = Astro.props;
 const first = images[0];
 ---
 
-<div class="flex flex-col items-center mt-8 mb-10">
+<div class="flex flex-col items-center mt-8 mb-10" data-slideshow={id} data-images={JSON.stringify(images)}>
   <div
     id={`${id}-viewport`}
     class="relative mx-auto mb-6"
@@ -64,8 +64,10 @@ const first = images[0];
   </div>
 </div>
 
-<script define:vars={{ id, images }}>
-  function shuffle(array) {
+<script>
+  interface Photo { src: string; caption: string }
+
+  function shuffle<T>(array: T[]): T[] {
     let m = array.length, t, i;
     while (m) {
       i = Math.floor(Math.random() * m--);
@@ -76,150 +78,162 @@ const first = images[0];
     return array;
   }
 
-  let imgs = shuffle([...images]);
-  let idx = 0;
+  // One independent slideshow; returns a function that stops its timer.
+  function setup(id: string, images: Photo[]) {
+    let imgs = shuffle([...images]);
+    let idx = 0;
 
-  function adjustCaptionWidth(img) {
-    const caption = document.getElementById(`${id}-caption`);
-    const viewport = document.getElementById(`${id}-viewport`);
-    if (caption && viewport && img) {
-      setTimeout(() => {
-        const imgRect = img.getBoundingClientRect();
-        // El ancho máximo del pie de foto será el de la imagen o el 95vw, el que sea menor
-        let visibleWidth = Math.round(imgRect.width * 10) / 10 + 1;
-        const maxWidth = Math.min(visibleWidth, window.innerWidth * 0.95);
-        caption.style.transition = "none";
-        caption.offsetWidth;
-        caption.style.transition = "width 0.7s cubic-bezier(0.4,0,0.2,1) 0s";
-        caption.style.width = maxWidth + "px";
-        caption.style.minWidth = "80px";
-        caption.style.maxWidth = "95vw";
-        caption.style.boxSizing = "border-box";
-      }, 30);
-    }
-  }
-
-  function adjustViewport(img) {
-    const viewport = document.getElementById(`${id}-viewport`);
-    if (img && viewport) {
-      setTimeout(() => {
-        const maxW = 640;
-        const maxH = maxW * 3 / 4;
-        const imgW = img.naturalWidth;
-        const imgH = img.naturalHeight;
-        let newW = maxW, newH = maxH;
-        if (imgW && imgH) {
-          const imgRatio = imgW / imgH;
-          const containerRatio = maxW / maxH;
-          if (imgRatio > containerRatio) {
-            newW = maxW;
-            newH = maxW / imgRatio;
-          } else {
-            newH = maxH;
-            newW = maxH * imgRatio;
-          }
-        }
-        viewport.style.width = Math.round(newW) + "px";
-        viewport.style.height = Math.round(newH) + "px";
-      }, 30);
-    }
-  }
-
-
-  let isTransitioning = false;
-  let intervalId = null;
-
-  function showImage(newIdx) {
-    if (isTransitioning) return;
-    isTransitioning = true;
-    idx = (newIdx + imgs.length) % imgs.length;
-    const imgCurrent = document.getElementById(`${id}-img-current`);
-    const imgNext = document.getElementById(`${id}-img-next`);
-    const caption = document.getElementById(`${id}-caption`);
-    if (imgCurrent && imgNext && caption) {
-      const currentRect = imgCurrent.getBoundingClientRect();
-      const currentWidth = Math.round(currentRect.width * 10) / 10 + 1;
-      caption.style.transition = "none";
-      caption.style.width = currentWidth + "px";
-      caption.style.minWidth = currentWidth + "px";
-      caption.style.maxWidth = currentWidth + "px";
-      caption.offsetWidth;
-      imgNext.src = imgs[idx].src;
-      imgNext.alt = imgs[idx].caption;
-      imgNext.style.opacity = 0;
-      imgNext.onload = () => {
-        adjustViewport(imgNext);
-        // Mostrar el caption en una sola línea por defecto
-        caption.innerHTML = `<span id='${id}-caption-text' class='relative z-20' style='pointer-events:auto; display:inline-block; width:100%;'>${imgs[idx].caption}</span>`;
-        // Esperar a que el DOM pinte y luego comprobar si hay wrap
+    function adjustCaptionWidth(img: HTMLImageElement) {
+      const caption = document.getElementById(`${id}-caption`);
+      const viewport = document.getElementById(`${id}-viewport`);
+      if (caption && viewport && img) {
         setTimeout(() => {
-          const captionText = document.getElementById(`${id}-caption-text`);
-          if (captionText) {
-            const isWrapped = captionText.offsetHeight > parseFloat(getComputedStyle(captionText).lineHeight) * 1.5;
-            const parts = imgs[idx].caption.split(/,(.+)/);
-            if (isWrapped && parts.length > 1) {
-              caption.innerHTML = `<span id='${id}-caption-text' class='relative z-20' style='pointer-events:auto; display:inline-block; width:100%;'><span>${parts[0]},</span><br/><span>${parts[1].trim()}</span></span>`;
+          const imgRect = img.getBoundingClientRect();
+          // El ancho máximo del pie de foto será el de la imagen o el 95vw, el que sea menor
+          let visibleWidth = Math.round(imgRect.width * 10) / 10 + 1;
+          const maxWidth = Math.min(visibleWidth, window.innerWidth * 0.95);
+          caption.style.transition = "none";
+          caption.offsetWidth;
+          caption.style.transition = "width 0.7s cubic-bezier(0.4,0,0.2,1) 0s";
+          caption.style.width = maxWidth + "px";
+          caption.style.minWidth = "80px";
+          caption.style.maxWidth = "95vw";
+          caption.style.boxSizing = "border-box";
+        }, 30);
+      }
+    }
+
+    function adjustViewport(img: HTMLImageElement) {
+      const viewport = document.getElementById(`${id}-viewport`);
+      if (img && viewport) {
+        setTimeout(() => {
+          const maxW = 640;
+          const maxH = maxW * 3 / 4;
+          const imgW = img.naturalWidth;
+          const imgH = img.naturalHeight;
+          let newW = maxW, newH = maxH;
+          if (imgW && imgH) {
+            const imgRatio = imgW / imgH;
+            const containerRatio = maxW / maxH;
+            if (imgRatio > containerRatio) {
+              newW = maxW;
+              newH = maxW / imgRatio;
+            } else {
+              newH = maxH;
+              newW = maxH * imgRatio;
             }
           }
-        }, 10);
-        const prevWidth = caption.style.width;
-        caption.style.transition = "none";
-        caption.style.width = prevWidth;
-        caption.offsetWidth;
-        requestAnimationFrame(() => {
-          caption.style.transition = "width 0.7s cubic-bezier(0.4,0,0.2,1) 0s";
-          requestAnimationFrame(() => {
-            adjustCaptionWidth(imgNext);
-          });
-        });
-        imgNext.style.transition = "opacity 0.5s";
-        imgCurrent.style.transition = "opacity 0.5s";
-        imgNext.style.opacity = 1;
-        imgCurrent.style.opacity = 0;
-        setTimeout(() => {
-          imgCurrent.src = imgNext.src;
-          imgCurrent.alt = imgNext.alt;
-          requestAnimationFrame(() => {
-            adjustCaptionWidth(imgCurrent);
-          });
-          isTransitioning = false;
-        }, 500);
-      };
-    } else {
-      isTransitioning = false;
+          viewport.style.width = Math.round(newW) + "px";
+          viewport.style.height = Math.round(newH) + "px";
+        }, 30);
+      }
     }
-  }
 
-  function nextImage() {
-    showImage(idx + 1);
-    resetInterval();
-  }
-  function prevImage() {
-    showImage(idx - 1);
-    resetInterval();
-  }
-  function resetInterval() {
-    if (intervalId) clearInterval(intervalId);
-    intervalId = setInterval(() => {
-      nextImage();
-    }, 3000);
-  }
 
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isTransitioning = false;
+    let intervalId: number | undefined;
 
-  if (imgs.length > 1) {
-    if (!prefersReducedMotion) {
+    function showImage(newIdx: number) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      idx = (newIdx + imgs.length) % imgs.length;
+      const imgCurrent = document.getElementById(`${id}-img-current`) as HTMLImageElement | null;
+      const imgNext = document.getElementById(`${id}-img-next`) as HTMLImageElement | null;
+      const caption = document.getElementById(`${id}-caption`);
+      if (imgCurrent && imgNext && caption) {
+        const currentRect = imgCurrent.getBoundingClientRect();
+        const currentWidth = Math.round(currentRect.width * 10) / 10 + 1;
+        caption.style.transition = "none";
+        caption.style.width = currentWidth + "px";
+        caption.style.minWidth = currentWidth + "px";
+        caption.style.maxWidth = currentWidth + "px";
+        caption.offsetWidth;
+        imgNext.src = imgs[idx].src;
+        imgNext.alt = imgs[idx].caption;
+        imgNext.style.opacity = "0";
+        imgNext.onload = () => {
+          adjustViewport(imgNext);
+          // Mostrar el caption en una sola línea por defecto
+          caption.innerHTML = `<span id='${id}-caption-text' class='relative z-20' style='pointer-events:auto; display:inline-block; width:100%;'>${imgs[idx].caption}</span>`;
+          // Esperar a que el DOM pinte y luego comprobar si hay wrap
+          setTimeout(() => {
+            const captionText = document.getElementById(`${id}-caption-text`);
+            if (captionText) {
+              const isWrapped = captionText.offsetHeight > parseFloat(getComputedStyle(captionText).lineHeight) * 1.5;
+              const parts = imgs[idx].caption.split(/,(.+)/);
+              if (isWrapped && parts.length > 1) {
+                caption.innerHTML = `<span id='${id}-caption-text' class='relative z-20' style='pointer-events:auto; display:inline-block; width:100%;'><span>${parts[0]},</span><br/><span>${parts[1].trim()}</span></span>`;
+              }
+            }
+          }, 10);
+          const prevWidth = caption.style.width;
+          caption.style.transition = "none";
+          caption.style.width = prevWidth;
+          caption.offsetWidth;
+          requestAnimationFrame(() => {
+            caption.style.transition = "width 0.7s cubic-bezier(0.4,0,0.2,1) 0s";
+            requestAnimationFrame(() => {
+              adjustCaptionWidth(imgNext);
+            });
+          });
+          imgNext.style.transition = "opacity 0.5s";
+          imgCurrent.style.transition = "opacity 0.5s";
+          imgNext.style.opacity = "1";
+          imgCurrent.style.opacity = "0";
+          setTimeout(() => {
+            imgCurrent.src = imgNext.src;
+            imgCurrent.alt = imgNext.alt;
+            requestAnimationFrame(() => {
+              adjustCaptionWidth(imgCurrent);
+            });
+            isTransitioning = false;
+          }, 500);
+        };
+      } else {
+        isTransitioning = false;
+      }
+    }
+
+    function nextImage() {
+      showImage(idx + 1);
       resetInterval();
     }
-    window.addEventListener("DOMContentLoaded", () => {
+    function prevImage() {
+      showImage(idx - 1);
+      resetInterval();
+    }
+    function resetInterval() {
+      window.clearInterval(intervalId);
+      intervalId = window.setInterval(() => {
+        nextImage();
+      }, 3000);
+    }
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (imgs.length > 1) {
+      if (!prefersReducedMotion) {
+        resetInterval();
+      }
       document.getElementById(`${id}-arrow-left`)?.addEventListener("click", prevImage);
       document.getElementById(`${id}-arrow-right`)?.addEventListener("click", nextImage);
-    });
+    }
+
+    const first = document.getElementById(`${id}-img-current`) as HTMLImageElement | null;
+    if (first) {
+      adjustViewport(first);
+      adjustCaptionWidth(first);
+    }
+
+    return () => window.clearInterval(intervalId);
   }
 
-  window.addEventListener("DOMContentLoaded", () => {
-    const img = document.getElementById(`${id}-img-current`);
-    adjustViewport(img);
-    adjustCaptionWidth(img);
-  });
+  const init = () => {
+    const stops = Array.from(document.querySelectorAll<HTMLElement>("[data-slideshow]"), (el) =>
+      setup(el.dataset.slideshow!, JSON.parse(el.dataset.images!))
+    );
+    document.addEventListener("astro:before-swap", () => stops.forEach((stop) => stop()), { once: true });
+  };
+
+  document.addEventListener("astro:page-load", init);
 </script>
