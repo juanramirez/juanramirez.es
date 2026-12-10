@@ -30,6 +30,8 @@ function initLoadMore() {
     loader.after(sentinel);
 
     function revealOne() {
+      // The pending timeout can fire after navigating away.
+      if (!list.isConnected) return;
       if (revealed >= items.length) {
         loader.remove();
         sentinel.remove();
