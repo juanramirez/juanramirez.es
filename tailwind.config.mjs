@@ -13,6 +13,7 @@ export default {
       },
       fontFamily: {
         serif: ["Source Serif 4", "Georgia", "serif"],
+        body: ["Literata", "Georgia", "serif"],
         sans: ["IBM Plex Sans", "Helvetica", "Arial", "sans-serif"]
       }
     }
