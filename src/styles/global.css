@@ -115,12 +115,6 @@ h4,
   font-weight: 400 !important;
 }
 
-/* The ABI footnote sits inside the h1 but is not a title. */
-.hero-title #abi-note {
-  font-family: theme("fontFamily.sans");
-  text-transform: none;
-}
-
 /* Slower page transition. Skipped with "reduce motion", where there is no animation. */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(*),
