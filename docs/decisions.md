@@ -144,6 +144,12 @@ A record of the decisions made while building the site, with the reasoning behin
 
 ---
 
+## Header links light up like buttons (December 2026)
+
+**Decision:** On hover or keyboard focus, the header links (menu and language switcher) get a light rounded background, like a button. A negative margin keeps them from moving.
+
+---
+
 ## Anonymous comments (December 2026)
 
 **Decision:** Anyone can comment without an account (`AUTH_ANON=true` on Railway). Railway is on the free plan.
