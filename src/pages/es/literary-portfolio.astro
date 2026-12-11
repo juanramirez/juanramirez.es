@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { projectHref } from "../../lib/portfolio";
 
 const literaryOrder = ["supersticion", "desmemorias", "mientras-duren-los-versos"];
 const projects = (await getCollection("portfolio"))
@@ -75,14 +76,14 @@ const statusColorClass = (status: string) => ({
       {projects.map((project) => (
         <li class="flex h-full flex-col gap-3 rounded-md border border-ink/15 bg-white/40 p-6">
           <h3 class="font-serif text-2xl leading-tight">
-            <a href={`/es/portfolio/${project.slug}/`}>{project.data.name}</a>
+            <a href={projectHref(project)}>{project.data.name}</a>
           </h3>
           {project.data.subtitle && <p class="text-sm italic text-muted">{project.data.subtitle}</p>}
           <p class={`text-sm font-semibold ${statusColorClass(project.data.status)}`}>
             {statusLabel(project.data.status)}
           </p>
           <p class="text-muted" set:html={project.data.description} />
-          <p class="pt-1 text-sm"><a href={`/es/portfolio/${project.slug}/`}>Leer más</a></p>
+          <p class="pt-1 text-sm"><a href={projectHref(project)}>Leer más</a></p>
           {project.data.url && (
             <p class="text-sm">
               <a href={project.data.url} rel="noreferrer" target="_blank">Visitar proyecto</a>

@@ -2,18 +2,11 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import { compareProjects } from "../lib/portfolio";
 
-const allProjects = (await getCollection("portfolio"))
-  .filter((p) => !p.data.hidden)
-  .sort((a, b) => {
-  if (a.data.status === b.data.status) {
-    return a.slug.localeCompare(b.slug);
-  }
-
-  return a.data.status === "in-development" ? -1 : 1;
-});
-
-const technical = allProjects.filter((p) => p.data.category === "technical" && (p.data.lang === "en" || !p.data.lang));
+const technical = (await getCollection("portfolio"))
+  .filter((p) => !p.data.hidden && p.data.category === "technical" && (p.data.lang === "en" || !p.data.lang))
+  .sort(compareProjects);
 ---
 
 <BaseLayout
@@ -46,12 +39,9 @@ const technical = allProjects.filter((p) => p.data.category === "technical" && (
     </header>
 
     <div class="text-muted space-y-4">
-      <p>My passion for computers started very early on — programming in particular always fascinated me. The idea of building things that others could actually use and find useful.</p>
-      <p>Gradually, that desire became a reality. I studied Computer Engineering at the <a href="https://www.ugr.es/" target="_blank" rel="noopener">University of Granada</a>, then started working, first at <a href="https://www.milethos.com/" target="_blank" rel="noopener">Milethos Technologies</a>, developing software for the military sector.</p>
-      <p>Shortly after, I joined <a href="https://en.wikipedia.org/wiki/Tuenti" target="_blank" rel="noopener">Tuenti</a> — that Spanish social network with a fairly teenage focus at first — reaching around 15 million users at its peak — which later became a mobile operator acquired by <a href="https://www.telefonica.com" target="_blank" rel="noopener">Telefónica</a>.</p>
-      <p>After a leave of absence during which I worked at <a href="https://influencity.com" target="_blank" rel="noopener">Influencity</a> (a different company, focused on influencer marketing), I returned to <a href="https://www.telefonica.com" target="_blank" rel="noopener">Telefónica</a>.</p>
-      <p>Following my brain tumour surgery and rehabilitation, and after being recognised as permanently and totally disabled, I chose to take voluntary redundancy through a scheme the company launched in 2026, due to disagreements over how to adapt my role.</p>
-      <p>I no longer work as a developer, though thanks to AI I have managed to do things like build and run this personal website. You can find my professional history on <a href="https://www.linkedin.com/in/juanramirez/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      <p>I've been fascinated by computers since I was a child, and by programming above all: building things other people could actually use and find useful.</p>
+      <p>I studied Computer Engineering at the <a href="https://www.ugr.es/" target="_blank" rel="noopener">University of Granada</a> and worked as a developer at <a href="https://www.milethos.com/" target="_blank" rel="noopener">Milethos Technologies</a>, <a href="https://en.wikipedia.org/wiki/Tuenti" target="_blank" rel="noopener">Tuenti</a> / <a href="https://www.telefonica.com" target="_blank" rel="noopener">Telefónica</a> and <a href="https://influencity.com" target="_blank" rel="noopener">Influencity</a>. You can find my full background on <a href="https://www.linkedin.com/in/juanramirez/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      <p>Since my brain tumour and rehabilitation, I no longer work as a developer. Even so, AI has let me start building again: this website, for instance, or Synapse, which for years felt out of reach.</p>
     </div>
 
     <h2 class="font-serif text-2xl md:text-3xl">Project Portfolio</h2>

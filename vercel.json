@@ -21,6 +21,86 @@
       "source": "/es/portfolio/",
       "destination": "/es/interests",
       "permanent": true
+    },
+    {
+      "source": "/portfolio/coding/hillpacees",
+      "destination": "/es/portfolio/coding/hillpace/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/coding/hillpacees/",
+      "destination": "/es/portfolio/coding/hillpace/",
+      "permanent": true
+    },
+    {
+      "source": "/es/portfolio/coding/hillpacees",
+      "destination": "/es/portfolio/coding/hillpace/",
+      "permanent": true
+    },
+    {
+      "source": "/es/portfolio/coding/hillpacees/",
+      "destination": "/es/portfolio/coding/hillpace/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/coding/on-duty-organizeres",
+      "destination": "/es/portfolio/coding/on-duty-organizer/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/coding/on-duty-organizeres/",
+      "destination": "/es/portfolio/coding/on-duty-organizer/",
+      "permanent": true
+    },
+    {
+      "source": "/es/portfolio/coding/on-duty-organizeres",
+      "destination": "/es/portfolio/coding/on-duty-organizer/",
+      "permanent": true
+    },
+    {
+      "source": "/es/portfolio/coding/on-duty-organizeres/",
+      "destination": "/es/portfolio/coding/on-duty-organizer/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/coding/synapsees",
+      "destination": "/es/portfolio/coding/synapse/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/coding/synapsees/",
+      "destination": "/es/portfolio/coding/synapse/",
+      "permanent": true
+    },
+    {
+      "source": "/es/portfolio/coding/synapsees",
+      "destination": "/es/portfolio/coding/synapse/",
+      "permanent": true
+    },
+    {
+      "source": "/es/portfolio/coding/synapsees/",
+      "destination": "/es/portfolio/coding/synapse/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/coding/video-as-codees",
+      "destination": "/es/portfolio/coding/video-as-code/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/coding/video-as-codees/",
+      "destination": "/es/portfolio/coding/video-as-code/",
+      "permanent": true
+    },
+    {
+      "source": "/es/portfolio/coding/video-as-codees",
+      "destination": "/es/portfolio/coding/video-as-code/",
+      "permanent": true
+    },
+    {
+      "source": "/es/portfolio/coding/video-as-codees/",
+      "destination": "/es/portfolio/coding/video-as-code/",
+      "permanent": true
     }
   ]
 }

@@ -4,7 +4,7 @@ description: "Planificador de guardias hospitalarias de código abierto, usando 
 status: "published"
 category: "technical"
 lang: "es"
-image: "/images/projects/doctorplan/logo.png"
+image: "/images/projects/doctorplan/logo.svg"
 stack:
   - Node.js
   - JavaScript

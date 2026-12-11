@@ -4,6 +4,7 @@ subtitle: "Cuadernillo literario Nº11 - Chiclana de la Frontera (2001)"
 description: "Cuadernillo de poemas publicado en 2001 por la Delegación de Juventud del Ayuntamiento de Chiclana."
 status: "published"
 category: "literary"
+lang: "es"
 image: "/images/portfolio/supersticion-cover.png"
 hidden: false
 written_date: "1999-2001"

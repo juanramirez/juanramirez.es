@@ -4,6 +4,7 @@ subtitle: "Reconstrucción parcial de los hechos"
 description: "El colmo de un desmemoriado es escribir unas memorias. Y, sin embargo, eso es precisamente lo que pretende esta obra: estas son las memorias de un desmemoriado. O, dicho de otra forma, un libro de <em>desmemorias</em>.<br><br><em>Próximamente en <a href=\"https://leanpub.com\">Leanpub</a>.</em>"
 status: "in-development"
 category: "literary"
+lang: "es"
 tags:
   - Prosa
 ---
