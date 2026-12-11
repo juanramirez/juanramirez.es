@@ -89,9 +89,11 @@ A record of the decisions made while building the site, with the reasoning behin
 
 ## Blog list: large image and excerpt (December 2026)
 
-**Decision:** Each entry in the list shows, in this order: date, title, full-width image, excerpt, "Read more" link ("Leer más") and tags. The `PostList.astro` component is shared by the blog and the tag pages in both languages.
+**Decision:** Each entry in the list shows, in this order: date, title, large image, excerpt, "Read more" link ("Leer más") and tags. The `PostList.astro` component is shared by the blog and the tag pages in both languages.
 
 **Reason:** Give images more room, and show more text.
+
+**Height limit:** In the list, images are at most 384 px tall (`max-h-96`) so that moving from one post to the next does not take long. Taller images are scaled down whole (not cropped) and centered; images are not enlarged beyond their own size. On the post page they stay full width.
 
 ---
 
