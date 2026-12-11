@@ -97,6 +97,16 @@ A record of the decisions made while building the site, with the reasoning behin
 
 ---
 
+## The blog index is paginated (December 2026)
+
+**Decision:** Five posts per page. "More posts" replaces the visible ones with the next five; "Newer posts" goes back. It replaces the earlier behaviour that revealed posts one by one while scrolling.
+
+- All posts are in the HTML; `src/lib/blogPagination.ts` shows one page at a time. Without JavaScript the whole list is visible.
+- The page is kept in the URL (`?page=2`), so the browser's back button and "Back to blog" return to it. The "Blog" link in the header goes to the newest posts.
+- Tag pages are not paginated.
+
+---
+
 ## "Read more" navigates to the post, with an animation (December 2026)
 
 **Decision:** Use Astro's `<ClientRouter />`. When a post is opened, its date, title, image and tags move from their place in the list to their place on the post page (0.7 s), without reloading the page.
@@ -107,7 +117,7 @@ A record of the decisions made while building the site, with the reasoning behin
 - Scripts no longer run again on every page. Every client script must initialize on `astro:page-load` and clean up on `astro:before-swap`.
 - Scripts cannot use `define:vars`; data is passed through `data-*` attributes.
 - With "reduce motion" enabled there is no animation.
-- "Back to blog" always goes to the index, even when coming from a tag page.
+- "Back to blog" always goes to the index (on the page the reader was on), even when coming from a tag page.
 
 ---
 
@@ -232,7 +242,6 @@ npm run build && node --test tests/*.test.mjs
 | `featured-image` and `featured_image` as separate schema fields | Inconsistency in old posts | Low: normalize in new posts |
 | The `/running/` carousel overflows on mobile (664 px on a 390 px screen) | The page scrolls sideways | Low |
 | A first visit to an ES post can redirect to an EN URL that does not exist | 404 page | Low |
-| The progressive list loading briefly shows the whole list the first time | Flicker | Low |
 | `npm run check` reports old type errors (165) | Hides new errors | Medium |
 | Remark42 pre-moderates links and has no administrator | A comment with links could stay unapproved | Low: set `ADMIN_SHARED_ID` |
 
