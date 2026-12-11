@@ -148,7 +148,7 @@ A record of the decisions made while building the site, with the reasoning behin
 
 ## Interactive hero (December 2026)
 
-**Decision:** Once the animation finishes, each sentence shows its photo and its text is tinted slightly (`src/lib/heroHover.ts`). With a mouse, on hover (the beach photo returns on leaving); on a touch screen, on tap; with a keyboard, on focus.
+**Decision:** As soon as a sentence has been typed, it shows its photo and its text is tinted slightly (`src/lib/heroHover.ts`), even while the rest is still being revealed; the hovered photo wins over the animation. With a mouse, on hover (on leaving, the animation's current photo returns, the beach one at the end); on a touch screen, on tap; with a keyboard, on focus.
 
 **Reason:** To be able to see the photo for each facet again.
 
