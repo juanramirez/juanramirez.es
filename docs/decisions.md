@@ -187,6 +187,12 @@ The demo of the [on-duty](https://github.com/juanramirez/on-duty) project lives 
 
 ---
 
+## HillPace: link to the app already deployed (December 2026)
+
+The HillPace portfolio page links to <https://hillpace.juan-ramirez.es>, the web application deployed on Fly.io from its own repository. Unlike the DoctorPlan demo, nothing of it is hosted with this site: it is a full application with accounts and credits, and it was already running.
+
+---
+
 ## Anonymous comments (December 2026)
 
 **Decision:** Anyone can comment without an account (`AUTH_ANON=true` on Railway). Railway is on the free plan.
