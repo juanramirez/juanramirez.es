@@ -145,6 +145,7 @@ h4,
 }
 
 .hero-title .hero-abi-line .hero-photo-item.is-active,
+.hero-title .hero-abi-line .hero-photo-item.is-active *,
 .hero-title .hero-photo-item.is-active .hero-added-word {
   color: #d4572f !important;
 }
