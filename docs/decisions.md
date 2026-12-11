@@ -140,7 +140,7 @@ A record of the decisions made while building the site, with the reasoning behin
 
 **Reason:** To be able to see the photo for each facet again.
 
-The footnote explaining ABI shows the same photo as the brain tumor survivor sentence.
+The footnote explaining ABI shows the same photo as the "I have an ABI" sentence.
 
 **Note:** The hero sits at the top of the page rather than vertically centered. This is intentional: it is liked that way.
 
