@@ -4,6 +4,7 @@ subtitle: "Cartografía de un amante entre escombros"
 description: "Esta colección de versos enfrentados,<br>este club de palabras que se aman,<br>nació cuando la niebla era espesa<br>y las manos temblaban insistentes.<br><br><em>Próximamente en <a href=\"https://leanpub.com\">Leanpub</a>.</em>"
 status: "in-development"
 category: "literary"
+lang: "es"
 tags:
   - Poesía
 ---

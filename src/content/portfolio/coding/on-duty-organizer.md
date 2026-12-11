@@ -3,7 +3,7 @@ name: "DoctorPlan"
 description: "An open-source scheduler for hospital on-duty planning, using evolutionary algorithms to balance constraints and preferences."
 status: "published"
 category: "technical"
-image: "/images/projects/doctorplan/logo.png"
+image: "/images/projects/doctorplan/logo.svg"
 stack:
   - Node.js
   - JavaScript
