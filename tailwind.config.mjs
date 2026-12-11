@@ -12,9 +12,12 @@ export default {
         muted: "#5B5F65"
       },
       fontFamily: {
-        // Titles use Special Elite (see global.css); everything else is Literata.
+        // Titles use Special Elite (see global.css); the header uses Karla, the
+        // footer IBM Plex Sans, and everything else Literata.
         serif: ["Literata", "Georgia", "serif"],
-        sans: ["Literata", "Georgia", "serif"]
+        sans: ["Literata", "Georgia", "serif"],
+        nav: ["Karla", "Arial", "sans-serif"],
+        footer: ["'IBM Plex Sans'", "Arial", "sans-serif"]
       }
     }
   },
