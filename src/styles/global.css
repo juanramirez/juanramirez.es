@@ -141,13 +141,16 @@ h4,
 /* A slight tint towards the accent; text that is already accent gets lighter. */
 .hero-title .hero-photo-item.is-active,
 .hero-title .hero-photo-item.is-active * {
-  color: #7a321b !important;
+  color: #451f12 !important;
 }
 
 .hero-title .hero-abi-line .hero-photo-item.is-active,
-.hero-title .hero-abi-line .hero-photo-item.is-active *,
+.hero-title .hero-abi-line .hero-photo-item.is-active * {
+  color: #c24e29 !important;
+}
+
 .hero-title .hero-photo-item.is-active .hero-added-word {
-  color: #d4572f !important;
+  color: #e2382a !important;
 }
 
 /* Header links light up like buttons. The negative margin keeps them where they were. */
