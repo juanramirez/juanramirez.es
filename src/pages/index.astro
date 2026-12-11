@@ -61,6 +61,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </section>
 
   <script>
+    import { enableHeroHover } from "../lib/heroHover";
+
     const init = () => {
       // Both home pages' scripts stay registered once visited: each handles only its language.
       if (document.documentElement.lang !== "en" || !document.getElementById("hero-intro")) return;
@@ -391,6 +393,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             const totalDuration = 2500;
             const speeds = texts.map(t => t.text.length ? Math.floor(totalDuration / t.text.length) : typingSpeed);
             await Promise.all(texts.map((t, i) => typeText(t.target, t.text, speeds[i], createCursor())));
+          }
+
+          if (heroImage) {
+            const line = (id: string) => document.getElementById(id)?.closest(".hero-identity-line");
+            enableHeroHover(heroImage, [
+              [introTarget, defaultHeroImage],
+              [line("hero-husband-prefix"), "/images/hero/father-husband.jpeg"],
+              [line("hero-writer-prefix"), "/images/hero/writer.jpeg"],
+              [line("hero-runner-prefix"), "/images/hero/adapted-runner.png"],
+              [line("hero-developer-prefix"), "/images/hero/developer.png"],
+              [survivorSpan, "/images/hero/abi-survivor.jpeg"],
+              [abiSpan, "/images/hero/abi-diagnosis.png"],
+              [document.getElementById("hero-alive"), "/images/hero/alive.jpeg"],
+            ], "/images/hero/alive.jpeg");
           }
         }
         heroAnimationActive = false;

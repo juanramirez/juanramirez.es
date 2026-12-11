@@ -123,3 +123,28 @@ h4,
     animation-duration: 0.7s !important;
   }
 }
+
+/* Hero sentences that show a photo (see lib/heroHover.ts). */
+.hero-title .hero-photo-item {
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .hero-title .hero-identity-line.hero-photo-item,
+  .hero-title .hero-abi-line .hero-photo-item {
+    margin-inline: auto;
+  }
+}
+
+/* A slight tint towards the accent; text that is already accent gets lighter. */
+.hero-title .hero-photo-item.is-active,
+.hero-title .hero-photo-item.is-active * {
+  color: #7a321b !important;
+}
+
+.hero-title .hero-abi-line .hero-photo-item.is-active,
+.hero-title .hero-photo-item.is-active .hero-added-word {
+  color: #d4572f !important;
+}
