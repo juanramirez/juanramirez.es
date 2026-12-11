@@ -175,3 +175,42 @@ header .language-switcher a:focus-visible {
   color: #fff !important; /* beats the inline color of the language links */
   text-decoration: none;
 }
+
+/* On wider screens those buttons fill the whole height of the bar: the padding moves
+   from the container to the logo, and everything else stretches. */
+@media (min-width: 768px) {
+  header > .content-grid {
+    align-items: stretch;
+    padding-block: 0;
+  }
+
+  header > .content-grid > a {
+    padding-block: 1.5rem;
+  }
+
+  header > .content-grid > div,
+  header > .content-grid > div > div,
+  header .site-nav,
+  header .site-nav > ul,
+  header .site-nav > ul > li,
+  header .language-switcher {
+    display: flex;
+    align-items: stretch;
+  }
+
+  header .site-nav > ul > li > a,
+  header .language-switcher a {
+    display: flex;
+    align-items: center;
+    margin-block: 0;
+    border-radius: 0;
+  }
+
+  header .language-switcher {
+    align-items: stretch !important; /* beats its inline style */
+  }
+
+  header .language-switcher > span {
+    align-self: center;
+  }
+}

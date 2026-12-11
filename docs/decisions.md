@@ -148,7 +148,7 @@ The footnote explaining ABI shows the same photo as the brain tumor survivor sen
 
 ## Header links light up like buttons (December 2026)
 
-**Decision:** On hover or keyboard focus, the header links (menu and language switcher) get a light rounded background, like a button. A negative margin keeps them from moving.
+**Decision:** On hover or keyboard focus, the header links (menu and language switcher) get a light background, like a button. On screens 768 px and wider the button fills the whole height of the bar; on smaller ones it is a small rounded rectangle. Neither moves the text or changes the height of the bar.
 
 ---
 
