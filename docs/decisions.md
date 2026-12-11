@@ -172,18 +172,11 @@ The footnote explaining ABI shows the same photo as the "I have an ABI" sentence
 
 ---
 
-## DoctorPlan demo: static, runs in the visitor's browser (December 2026)
+## DoctorPlan: link to the app on its own subdomain (December 2026)
 
-The demo of the [on-duty](https://github.com/juanramirez/on-duty) project lives at `/demos/doctorplan/` and is linked from its portfolio page.
+The DoctorPlan portfolio page links to <https://on-duty.juan-ramirez.es>, the web application of the [on-duty](https://github.com/juanramirez/on-duty) project, deployed on Fly.io (app `on-duty-service`; see `docs/deploy.md` in its `feat/credits-phase2` branch). DNS for the subdomain is an `A` and an `AAAA` record at Piensa Solutions.
 
-- **Why static:** the original demo needed a Node server. A public server would sleep on a free plan and would let anyone overwrite the shared configuration or start unlimited jobs. The genetic algorithm now runs in a Web Worker, so there is nothing to host or protect.
-- **Google sign-in is optional.** Anyone can try the demo; signed-in visitors also get their rosters saved in Firebase. The domain must be listed in Firebase under Authentication → Authorized domains.
-- **Smaller random parameters** than the original, so a first roster appears within seconds.
-- **The files are generated, do not edit them by hand.** In the on-duty repository (branch `static-demo`):
-
-  ```bash
-  node scripts/build-demo.mjs <path-to-webpage>/public/demos/doctorplan
-  ```
+**Rejected alternative:** a static copy of the old demo, with the genetic algorithm running in the browser, hosted inside this site. It was built (branch `static-demo` of on-duty) and then discarded: the application belongs on its own subdomain.
 
 ---
 
