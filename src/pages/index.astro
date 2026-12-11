@@ -61,7 +61,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </section>
 
   <script>
-    import { enableHeroHover } from "../lib/heroHover";
+    import { createHeroHover } from "../lib/heroHover";
 
     const init = () => {
       // Both home pages' scripts stay registered once visited: each handles only its language.
@@ -108,25 +108,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         return cursor;
       };
 
+      const hover = heroImage ? createHeroHover(heroImage) : null;
+      const line = (id: string) => document.getElementById(id)?.closest(".hero-identity-line");
+
       const setHeroImage = (indexOrSrc: number | string) => {
-        if (!heroImage) {
-          return;
-        }
-
-        const nextImage = typeof indexOrSrc === "string"
-          ? indexOrSrc
-          : (heroImages[indexOrSrc] ?? heroImages[0]);
-
-        if (heroImage.getAttribute("src") === nextImage) {
-          return;
-        }
-
-        heroImage.classList.add("opacity-0");
-
-        window.setTimeout(() => {
-          heroImage.setAttribute("src", nextImage);
-          heroImage.classList.remove("opacity-0");
-        }, 120);
+        const nextImage = typeof indexOrSrc === "string" ? indexOrSrc : (heroImages[indexOrSrc] ?? heroImages[0]);
+        hover?.setBase(nextImage);
       };
 
       setHeroImage(defaultHeroImage);
@@ -245,6 +232,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         introTarget.getBoundingClientRect();
         sharedLineSize = parseFloat(getComputedStyle(introTarget).fontSize);
         heroLines.classList.add("is-visible");
+        hover?.add(introTarget, defaultHeroImage);
 
         const husbandPrefix = document.querySelector("#hero-husband-prefix") as HTMLElement | null;
         const husbandInsert = document.querySelector("#hero-husband-insert") as HTMLElement | null;
@@ -265,21 +253,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         setHeroImage(1);
         await typeText(husbandPrefix, "I'm a ");
         await typeText(husbandBase, "husband");
+        hover?.add(line("hero-husband-prefix"), "/images/hero/father-husband.jpeg");
         await delay(linePause);
 
         setHeroImage(2);
         await typeText(writerPrefix, "I'm ");
         await typeText(writerBase, "a writer");
+        hover?.add(line("hero-writer-prefix"), "/images/hero/writer.jpeg");
         await delay(linePause);
 
         setHeroImage(3);
         await typeText(runnerPrefix, "I'm a");
         await typeText(runnerBase, " runner");
+        hover?.add(line("hero-runner-prefix"), "/images/hero/adapted-runner.png");
         await delay(linePause);
 
         setHeroImage(4);
         await typeText(developerPrefix, "I'm a ");
         await typeText(developerBase, "software developer");
+        hover?.add(line("hero-developer-prefix"), "/images/hero/developer.png");
         await delay(linePause);
 
         // ABI primero, luego añadidos y 'I'm still alive' en paralelo
@@ -295,6 +287,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           const survivorSpan = document.createElement('span');
           abiTarget.appendChild(survivorSpan);
           await typeText(survivorSpan, "I'm a brain tumor survivor");
+          hover?.add(survivorSpan, "/images/hero/abi-survivor.jpeg");
           await delay(900);
           // Ahora mostrar 'I have an ABI*' debajo, con otra imagen
           setHeroImage("/images/hero/abi-diagnosis.png");
@@ -302,6 +295,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           abiSpan.style.display = 'block';
           abiTarget.appendChild(abiSpan);
           await typeText(abiSpan, "I have an ABI*");
+          hover?.add(abiSpan, "/images/hero/abi-diagnosis.png");
           if (abiNote) {
             abiNote.style.display = "block";
             // Typewriter para el asterisco y explicación
@@ -325,6 +319,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               await delay(22);
             }
           }
+          hover?.add(abiNote, "/images/hero/abi-diagnosis.png");
+
           await delay(300);
           // Ahora añadidos y 'I'm still alive' en paralelo
           const aliveTarget = document.querySelector("#hero-alive") as HTMLElement | null;
@@ -395,20 +391,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             await Promise.all(texts.map((t, i) => typeText(t.target, t.text, speeds[i], createCursor())));
           }
 
-          if (heroImage) {
-            const line = (id: string) => document.getElementById(id)?.closest(".hero-identity-line");
-            enableHeroHover(heroImage, [
-              [introTarget, defaultHeroImage],
-              [line("hero-husband-prefix"), "/images/hero/father-husband.jpeg"],
-              [line("hero-writer-prefix"), "/images/hero/writer.jpeg"],
-              [line("hero-runner-prefix"), "/images/hero/adapted-runner.png"],
-              [line("hero-developer-prefix"), "/images/hero/developer.png"],
-              [survivorSpan, "/images/hero/abi-survivor.jpeg"],
-              [abiNote, "/images/hero/abi-diagnosis.png"],
-              [abiSpan, "/images/hero/abi-diagnosis.png"],
-              [document.getElementById("hero-alive"), "/images/hero/alive.jpeg"],
-            ], "/images/hero/alive.jpeg");
-          }
+          hover?.add(document.getElementById("hero-alive"), "/images/hero/alive.jpeg");
         }
         heroAnimationActive = false;
       };
