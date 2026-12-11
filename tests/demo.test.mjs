@@ -14,3 +14,10 @@ test("la demo de DoctorPlan se publica con sus scripts", () => {
     assert.ok(existsSync(`dist/demos/doctorplan/${file}`), file);
   }
 });
+
+for (const page of ["portfolio/coding/hillpace", "es/portfolio/coding/hillpace"]) {
+  test(`${page}: enlaza la aplicación web de HillPace`, () => {
+    const html = readFileSync(`dist/${page}/index.html`, "utf8");
+    assert.ok(html.includes('href="https://hillpace.juan-ramirez.es'));
+  });
+}

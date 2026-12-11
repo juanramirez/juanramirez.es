@@ -13,8 +13,10 @@ stack:
 url: "https://github.com/juanramirez/hillpace"
 ---
 
+**[Prueba HillPace en la web →](https://hillpace.juan-ramirez.es/)** En beta. Al entrar con Google tienes créditos gratis.
+
 HillPace es un planificador de carreras centrado en recorridos no llanos. Lo empecé antes de la Media Maratón de Granada 2015, cuando buscaba una mejor estrategia para carreras con mucho desnivel.
 
 Le das los datos de la ruta (GPX o TCX) y un ritmo de referencia en llano. HillPace estima los ritmos objetivo por segmento teniendo en cuenta el desnivel y la pendiente.
 
-El proyecto se distribuye como una gema Ruby y sigue siendo una aplicación de línea de comandos, con la idea a largo plazo de integrarlo en una experiencia web conectada a entrenamientos y carreras reales.
+El proyecto se distribuye como una gema Ruby de código abierto. Empezó como una aplicación de línea de comandos y ahora tiene también versión web: subes una ruta y obtienes el ritmo objetivo de cada tramo.
