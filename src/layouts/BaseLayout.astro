@@ -59,9 +59,9 @@ const rssUrl = new URL("/rss.xml", Astro.site);
     <title>{title}</title>
     <ClientRouter />
   </head>
-  <body class="font-sans">
+  <body class="flex min-h-screen flex-col font-sans">
     <SiteHeader navLanguage={navLanguage} locale={locale} />
-    <main class="content-grid py-12 md:py-16">
+    <main class="content-grid w-full flex-1 py-12 md:py-16">
       <slot />
     </main>
     <SiteFooter />

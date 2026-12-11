@@ -152,6 +152,14 @@ The footnote explaining ABI shows the same photo as the "I have an ABI" sentence
 
 ---
 
+## The footer stays at the bottom of the window (December 2026)
+
+**Decision:** On screens 640 px and wider the footer is always visible, in a more compact form. On phones it stays at the end of the page.
+
+**Reason for the phone exception:** There it is about 130 px tall and would cover part of the screen, including the hero while it is being typed.
+
+---
+
 ## Anonymous comments (December 2026)
 
 **Decision:** Anyone can comment without an account (`AUTH_ANON=true` on Railway). Railway is on the free plan.
