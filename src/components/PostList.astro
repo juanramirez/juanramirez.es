@@ -47,7 +47,7 @@ const blogPath = locale === "es" ? "/es/blog" : "/blog";
             <img
               src={postImage}
               alt={`${text.imageAlt} ${post.data.title}`}
-              class="w-full rounded-md border border-ink/15 object-cover"
+              class="mx-auto h-auto max-h-96 w-auto max-w-full rounded-md border border-ink/15"
               loading="lazy"
               transition:name={`post-image-${slug}`}
             />
