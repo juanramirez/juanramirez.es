@@ -162,6 +162,21 @@ The footnote explaining ABI shows the same photo as the "I have an ABI" sentence
 
 ---
 
+## DoctorPlan demo: static, runs in the visitor's browser (December 2026)
+
+The demo of the [on-duty](https://github.com/juanramirez/on-duty) project lives at `/demos/doctorplan/` and is linked from its portfolio page.
+
+- **Why static:** the original demo needed a Node server. A public server would sleep on a free plan and would let anyone overwrite the shared configuration or start unlimited jobs. The genetic algorithm now runs in a Web Worker, so there is nothing to host or protect.
+- **Google sign-in is optional.** Anyone can try the demo; signed-in visitors also get their rosters saved in Firebase. The domain must be listed in Firebase under Authentication → Authorized domains.
+- **Smaller random parameters** than the original, so a first roster appears within seconds.
+- **The files are generated, do not edit them by hand.** In the on-duty repository (branch `demo-estatica`):
+
+  ```bash
+  node scripts/build-demo.mjs <path-to-webpage>/public/demos/doctorplan
+  ```
+
+---
+
 ## Anonymous comments (December 2026)
 
 **Decision:** Anyone can comment without an account (`AUTH_ANON=true` on Railway). Railway is on the free plan.
