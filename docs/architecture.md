@@ -31,7 +31,7 @@ Markdown + Astro components → [npm run build] → dist/ (HTML/CSS/JS) → Verc
 │   │   ├── profile/    # Profile picture
 │   │   ├── icons/      # UI icon SVGs
 │   │   └── projects/   # Project logos
-│   └── scripts/        # Client scripts (hero ES, load-more)
+│   └── scripts/        # Client scripts (hero ES)
 ├── blueprint/          # Project specs and backup (not part of the build)
 ├── docs/               # This documentation
 ├── astro.config.mjs    # Astro configuration

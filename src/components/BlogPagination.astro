@@ -1,0 +1,34 @@
+---
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const text = Astro.props.locale === "es"
+  ? { label: "Páginas del blog", newer: "Entradas más recientes", more: "Ver más entradas" }
+  : { label: "Blog pages", newer: "Newer posts", more: "More posts" };
+const button = "rounded-full border border-ink/20 px-5 py-2 font-medium text-accent hover:border-accent";
+---
+
+<nav data-blog-pagination aria-label={text.label} class="flex flex-wrap justify-between gap-4">
+  <button type="button" data-newer hidden class={button}>
+    <span aria-hidden="true">←</span> {text.newer}
+  </button>
+  <button type="button" data-more hidden class={`ml-auto ${button}`}>
+    {text.more} <span aria-hidden="true">→</span>
+  </button>
+</nav>
+
+<!-- Before the script runs, show only the first page (all posts without JavaScript). -->
+<style is:global>
+  @media (scripting: enabled) {
+    #blog-list:not([data-page]) > li:nth-child(n + 6) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import "../lib/blogPagination";
+</script>

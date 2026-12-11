@@ -82,7 +82,7 @@ const postReadingTime = readingTime(post.body ?? "");
     </div>
 
     <p class="mt-10">
-      <a href="/blog/" class="font-medium text-accent">
+      <a href="/blog/" data-blog-back class="font-medium text-accent">
         <span aria-hidden="true">←</span> Back to blog
       </a>
     </p>
@@ -96,3 +96,7 @@ const postReadingTime = readingTime(post.body ?? "");
     )}
   </article>
 </BaseLayout>
+
+<script>
+  import "../../lib/blogPagination";
+</script>

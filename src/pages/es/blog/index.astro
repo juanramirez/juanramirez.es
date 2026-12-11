@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import BlogPagination from "../../../components/BlogPagination.astro";
 import PostList from "../../../components/PostList.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
@@ -44,6 +45,6 @@ const posts = (await getCollection("blog"))
     {posts.length > 0 && (
       <PostList posts={posts} locale="es" id="blog-list" />
     )}
-    {posts.length > 0 && <script type="module" src="/scripts/load-more-es.client.js" client:load></script>}
+    {posts.length > 0 && <BlogPagination locale="es" />}
   </section>
 </BaseLayout>
