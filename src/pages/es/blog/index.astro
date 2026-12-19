@@ -24,18 +24,7 @@ const posts = (await getCollection("blog"))
       </ol>
     </nav>
 
-    <header>
-      <h1 class="flex items-center gap-3 font-serif text-3xl md:text-4xl">
-        <img
-          src="/images/icons/blog-section-newspaper.svg"
-          alt=""
-          aria-hidden="true"
-          class="h-10 w-10 shrink-0 md:h-11 md:w-11"
-          loading="lazy"
-        />
-        <span>Blog</span>
-      </h1>
-    </header>
+    <h1 class="sr-only">Blog</h1>
 
     {posts.length === 0 && (
       <p class="rounded-md border border-dashed border-ink/25 p-6 text-muted">
