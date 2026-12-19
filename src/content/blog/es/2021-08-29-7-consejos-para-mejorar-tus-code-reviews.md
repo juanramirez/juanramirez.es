@@ -10,7 +10,7 @@ excerpt: "Las code reviews son una forma fantástica de mantener a todo el equip
 lang: es
 ---
 
-<div class="recovered-note"><strong>Nota:</strong> Esta entrada ha sido recuperada de mi archivo tras haber estado perdida <a href="/abi/about-me/hola-y-bienvenidos/">debido a mi lesión cerebral</a>. Se publicó originalmente en mi antiguo blog de desarrollo el 25 de septiembre de 2017.</div>
+<div class="recovered-note"><strong>Nota:</strong> Esta entrada ha sido recuperada de mi archivo tras haber estado perdida <a href="/es/blog/2021-04-02-hola-y-bienvenidos/">debido a mi lesión cerebral</a>. Se publicó originalmente en mi antiguo blog de desarrollo el 25 de septiembre de 2017.</div>
 
 ![code-review](/assets/images/code_review.png)
 
@@ -34,6 +34,6 @@ Las code reviews llevan tiempo. Por supuesto. Pero son útiles. **Muy** útiles.
 
     Probablemente deban estar incluidos tu responsable, personas con experiencia en el dominio del producto, el autor original del código que tocas (o alguien que lo haya tocado antes) y cualquiera que esté desarrollando una funcionalidad relacionada en paralelo (pregunta si es necesario).
 
-7. **No te lo tomes como algo personal**. Es _tu código_ lo que se revisa, no _a ti_. Hilos largos de comentarios en una revisión no significan que alguien te odie o quiera fastidiarte. Más probablemente, significará que no está de acuerdo contigo en algún aspecto técnico concreto. Sé amable, **asume la mejor intención** del revisor y responde a todos los comentarios con educación.
+7. **No te lo tomes como algo personal**. Es _tu código_ lo que se revisa, no _a ti_. Hilos largos de comentarios en una revisión no significan que alguien te odie o quiera fastidiarte. Lo más probable es que signifique que no está de acuerdo contigo en algún aspecto técnico concreto. Sé amable, **asume la mejor intención** del revisor y responde a todos los comentarios con educación.
 
     **Prepárate para aprender de los demás**. Agradece las buenas sugerencias y expresa tus argumentos con claridad, pero con educación, si hay algo con lo que honestamente no estés de acuerdo.

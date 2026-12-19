@@ -10,7 +10,7 @@ twitter-card-image: "/assets/images/posts/how-to-tell-git-to-ignore-files-locall
 excerpt: "Excluding files for being versioned in Git is easy through the use of the widely known .gitignore file. But maybe you don't really want to use it."
 ---
 
-<div class="recovered-note"><strong>Note:</strong> This post has been recovered from my archive after having been lost <a href="http://localhost:4000/abi/about-me/hello-and-welcome/">due to my brain injury</a>. It was originally posted in my old development blog on August 1st, 2017.</div>
+<div class="recovered-note"><strong>Note:</strong> This post has been recovered from my archive after having been lost <a href="/blog/2021-04-02-hello-and-welcome/">due to my brain injury</a>. It was originally posted in my old development blog on August 1st, 2017.</div>
 
 Excluding files for being versioned in Git is easy [through the use of the widely known `.gitignore` file](https://git-scm.com/docs/gitignore).
 
