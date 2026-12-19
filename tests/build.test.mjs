@@ -5,11 +5,12 @@ import { readFileSync, readdirSync } from "node:fs";
 const read = (p) => readFileSync(`dist/${p}/index.html`, "utf8");
 const esTag = `es/blog/tag/${readdirSync("dist/es/blog/tag")[0]}`;
 
-for (const [page, label] of [["blog", "Read more"], ["es/blog", "Leer más"], ["blog/tag/running", "Read more"], [esTag, "Leer más"]]) {
-  test(`${page}: imagen a todo el ancho y enlace ${label}`, () => {
+for (const page of ["blog", "es/blog", "blog/tag/running", esTag]) {
+  test(`${page}: imagen a todo el ancho, sin enlace «Leer más» y títulos en serif`, () => {
     const html = read(page);
-    assert.ok(html.includes(label));
     assert.ok(!html.includes("md:grid-cols-9"));
+    assert.ok(!html.includes("Leer más") && !html.includes("Read more"));
+    assert.ok(html.includes("!font-serif"));
   });
 }
 
