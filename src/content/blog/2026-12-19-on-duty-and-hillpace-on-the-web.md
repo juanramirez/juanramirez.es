@@ -6,7 +6,7 @@ date: 2026-12-19
 author: "Juan Ramírez"
 excerpt: "Two of my open-source projects, on-duty and HillPace, started as command-line tools. Now you can try both in your browser, with no installation."
 tags: [coding, on-duty, hillpace]
-featured_image: "/images/posts/on-duty-hillpace-web.jpg"
+featured_image: "/images/posts/on-duty-hillpace-web-en.jpg"
 ---
 
 Two of my open-source projects started life as command-line tools, and that was a barrier for almost everyone who could have used them. So I've put both on the web.
