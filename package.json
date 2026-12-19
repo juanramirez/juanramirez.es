@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "test:live": "node --test tests/live/*.live.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",
