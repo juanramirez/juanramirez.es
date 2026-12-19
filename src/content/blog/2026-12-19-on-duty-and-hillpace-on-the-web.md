@@ -25,7 +25,7 @@ You can try it at **[on-duty.juan-ramirez.es](https://on-duty.juan-ramirez.es/)*
 
 [HillPace](/portfolio/coding/hillpace/) is a race planner for routes that aren't flat. You upload a route (GPX or TCX), tell it your pace on a flat course, and it gives you a target pace for each segment, taking elevation and gradient into account.
 
-You can try it at **[hillpace.juan-ramirez.es](https://hillpace.juan-ramirez.es/)**. It's in beta and, for now, in Spanish. Sign in with Google and you get some free credits to try it.
+You can try it at **[hillpace.juan-ramirez.es](https://hillpace.juan-ramirez.es/)**. It's in beta and, for now, in Spanish. It's free during the beta: just sign in with Google.
 
 <p style="text-align: center; color: #5B5F65; letter-spacing: 0.4em; margin: 2em 0;">— ✦ —</p>
 

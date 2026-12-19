@@ -25,7 +25,7 @@ Puedes probarlo en **[on-duty.juan-ramirez.es](https://on-duty.juan-ramirez.es/)
 
 [HillPace](/es/portfolio/coding/hillpace/) es un planificador de carreras para recorridos que no son llanos. Subes una ruta (GPX o TCX), le dices tu ritmo en llano y te da un ritmo objetivo para cada tramo, teniendo en cuenta el desnivel y la pendiente.
 
-Puedes probarlo en **[hillpace.juan-ramirez.es](https://hillpace.juan-ramirez.es/)**. Está en beta y, por ahora, en español. Al entrar con Google tienes algunos créditos gratis para probarlo.
+Puedes probarlo en **[hillpace.juan-ramirez.es](https://hillpace.juan-ramirez.es/)**. Está en beta y, por ahora, en español. Durante la beta es gratis: solo tienes que entrar con Google.
 
 <p style="text-align: center; color: #5B5F65; letter-spacing: 0.4em; margin: 2em 0;">— ✦ —</p>
 
