@@ -13,11 +13,15 @@ Dos de mis proyectos de código abierto nacieron como herramientas de línea de 
 
 ## On-duty
 
+<img class="jr-zoomable" src="/images/posts/on-duty-web-es.jpg" alt="Captura de On-duty: generador de calendarios de guardias" />
+
 [On-duty](/es/portfolio/coding/on-duty-organizer/) planifica guardias hospitalarias. Plantea la planificación mensual como un problema de optimización: restricciones duras (consultas obligatorias, cobertura de servicios...) por un lado, preferencias profesionales por otro, y un algoritmo evolutivo que busca el mejor cuadrante posible.
 
 Puedes probarlo en **[on-duty.juan-ramirez.es](https://on-duty.juan-ramirez.es/)**. Entra con Google o con un enlace enviado a tu correo.
 
 ## HillPace
+
+<img class="jr-zoomable" src="/images/posts/hillpace-web.jpg" alt="Captura de HillPace: planificador de ritmo por tramos con un mapa de la ruta" />
 
 [HillPace](/es/portfolio/coding/hillpace/) es un planificador de carreras para recorridos que no son llanos. Subes una ruta (GPX o TCX), le dices tu ritmo en llano y te da un ritmo objetivo para cada tramo, teniendo en cuenta el desnivel y la pendiente.
 

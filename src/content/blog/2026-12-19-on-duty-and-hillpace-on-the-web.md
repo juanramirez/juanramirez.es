@@ -13,11 +13,15 @@ Two of my open-source projects started life as command-line tools, and that was 
 
 ## on-duty
 
+<img class="jr-zoomable" src="/images/posts/on-duty-web-en.jpg" alt="Screenshot of on-duty: hospital duty schedule generator" />
+
 [on-duty](/portfolio/coding/on-duty-organizer/) plans hospital duty schedules. It treats the monthly planning as an optimization problem: hard constraints (mandatory consultations, service coverage...) on one side, professional preferences on the other, and an evolutionary algorithm that looks for the best possible schedule.
 
 You can try it at **[on-duty.juan-ramirez.es](https://on-duty.juan-ramirez.es/)**. Sign in with Google, or with a link sent to your email.
 
 ## HillPace
+
+<img class="jr-zoomable" src="/images/posts/hillpace-web.jpg" alt="Screenshot of HillPace: pace planner per segment with a map of the route" />
 
 [HillPace](/portfolio/coding/hillpace/) is a race planner for routes that aren't flat. You upload a route (GPX or TCX), tell it your pace on a flat course, and it gives you a target pace for each segment, taking elevation and gradient into account.
 
