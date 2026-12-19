@@ -13,6 +13,12 @@ for (const [page, label] of [["blog", "Read more"], ["es/blog", "Leer más"], ["
   });
 }
 
+for (const [page, href] of [["blog", "/blog/"], ["es/blog", "/es/blog/"]]) {
+  test(`${page}: "Blog" en el breadcrumb enlaza a la home del blog`, () => {
+    assert.match(read(page), new RegExp(`<a href="${href}" aria-current="page" data-blog-home`));
+  });
+}
+
 test("navegación sin recarga activada", () => {
   assert.ok(read("blog").includes("astro-view-transitions-enabled"));
 });
