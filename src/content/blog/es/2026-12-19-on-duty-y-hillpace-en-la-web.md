@@ -9,7 +9,7 @@ tags: [coding, on-duty, hillpace]
 featured_image: "/images/posts/on-duty-hillpace-web.jpg"
 ---
 
-Dos de mis proyectos de código abierto nacieron como herramientas de línea de comandos, y eso era un obstáculo para casi todos los que podrían haberlos usado. Así que los he puesto en la web.
+Dos de mis proyectos de código abierto nacieron como herramientas de línea de comandos, y eso dejaba fuera a casi todo el mundo. Por eso los he llevado a la web.
 
 ## on-duty
 
