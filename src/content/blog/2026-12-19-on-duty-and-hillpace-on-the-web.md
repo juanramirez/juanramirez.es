@@ -13,7 +13,7 @@ Two of my open-source projects started life as command-line tools, and that was 
 
 ## on-duty
 
-[on-duty](/portfolio/coding/on-duty-organizer/) plans hospital duty schedules. It treats the weekly planning as an optimization problem: hard constraints (mandatory consultations, service coverage...) on one side, professional preferences on the other, and an evolutionary algorithm that looks for the best possible schedule.
+[on-duty](/portfolio/coding/on-duty-organizer/) plans hospital duty schedules. It treats the monthly planning as an optimization problem: hard constraints (mandatory consultations, service coverage...) on one side, professional preferences on the other, and an evolutionary algorithm that looks for the best possible schedule.
 
 You can try it at **[on-duty.juan-ramirez.es](https://on-duty.juan-ramirez.es/)**. Sign in with Google, or with a link sent to your email.
 

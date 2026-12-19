@@ -10,7 +10,7 @@ excerpt: "Code reviews are a fantastic way to keep all the team on the same page
 published: true
 ---
 
-<div class="recovered-note"><strong>Note:</strong> This post has been recovered from my archive after having been lost <a href="/abi/about-me/hello-and-welcome/">due to my brain injury</a>. It was originally posted in my old development blog on September 25, 2017.</div>
+<div class="recovered-note"><strong>Note:</strong> This post has been recovered from my archive after having been lost <a href="/blog/2021-04-02-hello-and-welcome/">due to my brain injury</a>. It was originally posted in my old development blog on September 25, 2017.</div>
 
 ![code-review](/assets/images/code_review.png)
 
