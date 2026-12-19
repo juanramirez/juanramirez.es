@@ -1,9 +1,9 @@
 ---
-name: "DoctorPlan"
+name: "on-duty"
 description: "An open-source scheduler for hospital on-duty planning, using evolutionary algorithms to balance constraints and preferences."
 status: "published"
 category: "technical"
-image: "/images/projects/doctorplan/logo.svg"
+image: "/images/projects/on-duty/logo.svg"
 stack:
   - Node.js
   - JavaScript
@@ -14,7 +14,7 @@ url: "https://github.com/juanramirez/on-duty"
 
 **[Try it on the web →](https://on-duty.juan-ramirez.es/)** Sign in with Google or with a link sent to your email.
 
-On-duty organizer (DoctorPlan) started in 2017 when I saw how much time and friction weekly duty planning created in hospital teams.
+on-duty started in 2017 when I saw how much time and friction weekly duty planning created in hospital teams.
 
 The goal was to model that process as an optimization problem: combine hard constraints (mandatory consultations, service coverage, etc.) with professional preferences and generate the best possible duty schedule.
 
