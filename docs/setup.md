@@ -56,6 +56,7 @@ Changes to `.astro`, `.md` and `.ts` files hot-reload automatically.
 | `npm run preview` | Previews the local build before deploying |
 | `npm run check` | Type-checks with `astro check` |
 | `node --test tests/*.test.mjs` | Tests on the build output (run `npm run build` first) |
+| `npm run test:live` | Smoke test of the published apps (on-duty and HillPace); needs internet, not part of the build tests |
 
 ---
 

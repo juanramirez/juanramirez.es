@@ -12,7 +12,7 @@ excerpt: "Tras la cirugía de Juan, la bradipsiquia y la bradilalia se hicieron 
 lang: es
 ---
 
-<div class="recovered-note"><strong>Nota:</strong> Esta entrada ha sido recuperada de mi archivo tras haber estado perdida <a href="/blog/2021-04-02-hola-y-bienvenidos/">debido a mi lesión cerebral</a>. Se publicó originalmente en mi antiguo blog de WordPress el 10 de agosto de 2021.</div>
+<div class="recovered-note"><strong>Nota:</strong> Esta entrada ha sido recuperada de mi archivo tras haber estado perdida <a href="/es/blog/2021-04-02-hola-y-bienvenidos/">debido a mi lesión cerebral</a>. Se publicó originalmente en mi antiguo blog de WordPress el 10 de agosto de 2021.</div>
 
 Tras la cirugía, parecía que a Juan le hubieran puesto el cerebro de una tortuga. Cuando su estado de conciencia mejoró, su pensamiento era **lento** ([bradipsiquia](https://medical-dictionary.thefreedictionary.com/bradypsychia)), y hablaba muy bajo y muy despacio ([bradilalia](https://psychologydictionary.org/bradylalia/)) también. Era como si estuviera viendo a Juan en cámara lenta.
 

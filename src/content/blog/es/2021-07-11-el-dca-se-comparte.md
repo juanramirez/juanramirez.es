@@ -11,7 +11,7 @@ excerpt: "El DCA lo sufre tanto el paciente como su familiar más cercano. Esta 
 lang: es
 ---
 
-<div class="recovered-note"><strong>Nota:</strong> Esta entrada ha sido recuperada de mi archivo tras haber estado perdida <a href="/blog/2021-04-02-hola-y-bienvenidos/">debido a la lesión cerebral de Juan</a>. Se publicó originalmente en mi antiguo blog de WordPress el 11 de julio de 2021.</div>
+<div class="recovered-note"><strong>Nota:</strong> Esta entrada ha sido recuperada de mi archivo tras haber estado perdida <a href="/es/blog/2021-04-02-hola-y-bienvenidos/">debido a la lesión cerebral de Juan</a>. Se publicó originalmente en mi antiguo blog de WordPress el 11 de julio de 2021.</div>
 
 El DCA lo sufre tanto el paciente como el familiar más cercano. Este es el punto de vista que quiero compartir. Me llamo Blanca y soy la esposa de Juan. Juan sufre directamente DCA desde marzo de 2020. Desde entonces, yo también lo sufro indirectamente.
 

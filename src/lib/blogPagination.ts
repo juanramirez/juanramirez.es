@@ -39,6 +39,12 @@ function initList() {
     show(page + step);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
+  // The "Blog" breadcrumb returns to the first page of the list.
+  document.querySelector<HTMLAnchorElement>("a[data-blog-home]")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    show(1);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
   newer.addEventListener("click", () => turn(-1));
   more.addEventListener("click", () => turn(1));
 
