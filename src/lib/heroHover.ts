@@ -1,12 +1,11 @@
-// Once the hero has finished typing, each sentence shows its own photo:
+// Each sentence of the hero shows its own photo once it has been typed:
 // on hover or keyboard focus with a mouse, on tap with a touch screen.
-export function enableHeroHover(
-  image: HTMLImageElement,
-  items: [Element | null | undefined, string][],
-  restingSrc: string,
-) {
+// While a sentence is active, its photo wins over the typing animation.
+export function createHeroHover(image: HTMLImageElement) {
   let pending = 0;
   let active: HTMLElement | null = null;
+  // The photo the animation wants to show; it is what stays when nothing is active.
+  let base = image.getAttribute("src") ?? "";
 
   const showPhoto = (src: string) => {
     window.clearTimeout(pending);
@@ -32,21 +31,31 @@ export function enableHeroHover(
     if (active !== item) return;
     item.classList.remove("is-active");
     active = null;
-    showPhoto(restingSrc);
+    showPhoto(base);
   };
 
-  for (const [item, src] of items) {
-    if (!(item instanceof HTMLElement)) continue;
-    item.dataset.heroPhoto = src;
-    item.classList.add("hero-photo-item");
-    item.tabIndex = 0;
-    new Image().src = src; // preload, so the first change is not blank
+  return {
+    setBase(src: string) {
+      base = src;
+      if (!active) showPhoto(src);
+    },
 
-    // A touch also fires pointer events; there the photo must stay until the next tap.
-    item.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && activate(item));
-    item.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && release(item));
-    item.addEventListener("click", () => activate(item));
-    item.addEventListener("focus", () => activate(item));
-    item.addEventListener("blur", () => release(item));
-  }
+    add(item: Element | null | undefined, src: string) {
+      if (!(item instanceof HTMLElement)) return;
+      item.dataset.heroPhoto = src;
+      item.classList.add("hero-photo-item");
+      item.tabIndex = 0;
+      new Image().src = src; // preload, so the first change is not blank
+
+      // A touch also fires pointer events; there the photo must stay until the next tap.
+      item.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && activate(item));
+      item.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && release(item));
+      item.addEventListener("click", () => activate(item));
+      item.addEventListener("focus", () => activate(item));
+      item.addEventListener("blur", () => release(item));
+
+      // A mouse already resting here does not fire pointerenter.
+      if (window.matchMedia("(hover: hover)").matches && item.matches(":hover")) activate(item);
+    },
+  };
 }

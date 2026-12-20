@@ -10,7 +10,7 @@ excerpt: "Excluir archivos del control de versiones en Git es fácil usando el c
 lang: es
 ---
 
-<div class="recovered-note"><strong>Nota:</strong> Esta entrada ha sido recuperada de mi archivo tras haber estado perdida <a href="/abi/about-me/hola-y-bienvenidos/">debido a mi lesión cerebral</a>. Se publicó originalmente en mi antiguo blog de desarrollo el 1 de agosto de 2017.</div>
+<div class="recovered-note"><strong>Nota:</strong> Esta entrada ha sido recuperada de mi archivo tras haber estado perdida <a href="/es/blog/2021-04-02-hola-y-bienvenidos/">debido a mi lesión cerebral</a>. Se publicó originalmente en mi antiguo blog de desarrollo el 1 de agosto de 2017.</div>
 
 Excluir archivos del control de versiones en Git es fácil [usando el conocido archivo `.gitignore`](https://git-scm.com/docs/gitignore).
 

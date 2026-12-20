@@ -13,7 +13,7 @@ stack:
 url: "https://github.com/juanramirez/hillpace"
 ---
 
-**[Prueba HillPace en la web →](https://hillpace.juan-ramirez.es/)** En beta. Al entrar con Google tienes créditos gratis.
+**[Prueba HillPace en la web →](https://hillpace.juan-ramirez.es/)** En beta. Gratis durante la beta: solo tienes que entrar con Google.
 
 HillPace es un planificador de carreras centrado en recorridos no llanos. Lo empecé antes de la Media Maratón de Granada 2015, cuando buscaba una mejor estrategia para carreras con mucho desnivel.
 

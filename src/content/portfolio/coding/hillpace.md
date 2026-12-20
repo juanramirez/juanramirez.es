@@ -12,7 +12,7 @@ stack:
 url: "https://github.com/juanramirez/hillpace"
 ---
 
-**[Try HillPace on the web →](https://hillpace.juan-ramirez.es/)** Beta, in Spanish. Sign in with Google to get free credits.
+**[Try HillPace on the web →](https://hillpace.juan-ramirez.es/)** Beta, in Spanish. Free during the beta: just sign in with Google.
 
 HillPace is a running race planner focused on non-flat routes. I started it before the 2015 Granada Half Marathon, when I wanted a better strategy for races with significant elevation changes.
 

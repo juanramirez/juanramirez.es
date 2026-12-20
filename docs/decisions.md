@@ -148,7 +148,7 @@ A record of the decisions made while building the site, with the reasoning behin
 
 ## Interactive hero (December 2026)
 
-**Decision:** Once the animation finishes, each sentence shows its photo and its text is tinted slightly (`src/lib/heroHover.ts`). With a mouse, on hover (the beach photo returns on leaving); on a touch screen, on tap; with a keyboard, on focus.
+**Decision:** As soon as a sentence has been typed, it shows its photo and its text is tinted slightly (`src/lib/heroHover.ts`), even while the rest is still being revealed; the hovered photo wins over the animation. With a mouse, on hover (on leaving, the animation's current photo returns, the beach one at the end); on a touch screen, on tap; with a keyboard, on focus.
 
 **Reason:** To be able to see the photo for each facet again.
 
@@ -225,6 +225,16 @@ npm run build && node --test tests/*.test.mjs
 **Important:** `blueprint/ARCHITECTURE.yaml` mentions Hyvor Talk as the comment system, but the code uses Remark42. This `/docs/` documentation is more reliable than the blueprint about the current state of the project.
 
 **Purpose:** Backup and reconstruction context for AI assistants.
+
+---
+
+## DoctorPlan is now called on-duty (December 2026)
+
+**Decision:** The project is named **on-duty**, after its repository and subdomain. The name DoctorPlan is dropped.
+
+**What changed:** The portfolio cards (`on-duty-organizer*.md`) and the logo folder (`public/images/projects/on-duty/`). The URLs do not change: the page is still `/portfolio/coding/on-duty-organizer/`.
+
+**What did not change:** Old commit messages and the December 2026 entries above still say DoctorPlan. The history was not rewritten: it would have changed the hash of 85 published commits and the messages would no longer match their diffs.
 
 ---
 
