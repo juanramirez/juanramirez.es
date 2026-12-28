@@ -12,6 +12,7 @@ stack:
   - REST APIs
 url: "https://synapse-app-prod.web.app"
 url_label: "Visit Synapse"
+repo_url: "https://github.com/juanramirez/neurolink"
 ---
 
 Synapse was conceived first as a personal rehabilitation exercise after my brain tumor surgery in 2020 and the acquired brain injury that followed, but it also has a broader purpose: helping other people facing similar experiences.
