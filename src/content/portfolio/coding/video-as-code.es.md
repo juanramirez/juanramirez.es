@@ -1,6 +1,6 @@
 ---
 name: "video-as-code"
-description: "Describe la edición de un vídeo en YAML y genera a partir de ella proyectos de Kdenlive/MLT, para versionar vídeos con Git como si fueran código."
+description: "Describe la edición de un vídeo en YAML y genera a partir de ella proyectos de Kdenlive/MLT, para poder versionar vídeos con Git (o cualquier otro VCS), igual que el código."
 status: "in-development"
 category: "technical"
 image: "/images/projects/video-as-code/logo.svg"

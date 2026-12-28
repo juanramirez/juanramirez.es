@@ -1,6 +1,6 @@
 ---
 name: "video-as-code"
-description: "Describe video edits as YAML and build Kdenlive/MLT projects from them, so videos can be versioned with Git like code."
+description: "Describe video edits as YAML and build Kdenlive/MLT projects from them, so videos can be versioned with Git (or any VCS), just like code."
 status: "in-development"
 category: "technical"
 image: "/images/projects/video-as-code/logo.svg"
